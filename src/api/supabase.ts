@@ -12,3 +12,6 @@ export const supabase = createClient(
     },
   },
 );
+
+// supabase project link
+// https://supabase.com/dashboard/project/karbpepfwsaakrzfjdah
