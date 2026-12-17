@@ -9,6 +9,7 @@
   "forwardPorts": [5173],
   "remoteUser": "node",
   "postCreateCommand": "npm ci",
+  "postStartCommand": "if [ ! -d node_modules ]; then npm ci; fi",
   "customizations": {
     "vscode": {
       "extensions": [
