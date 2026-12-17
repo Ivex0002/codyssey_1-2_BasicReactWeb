@@ -1,9 +1,12 @@
 import type { ComponentType } from "react";
-import { Login } from "../pages/Login";
-import { Item } from "../pages/Item";
-import { NewItem } from "../pages/NewItem";
+import { LogIn } from "../pages/Login";
+import { Board } from "../pages/Board";
+import { CreateBoard } from "../pages/NewBoard";
 import { Profile } from "../pages/Profile";
 import { Home } from "../pages/Home";
+import { SignUp } from "../pages/SignUp";
+import { Boards } from "../pages/Boards";
+import { UpdateBoard } from "../pages/UpdateBoard";
 
 interface RouteConfig {
   path: string;
@@ -14,8 +17,15 @@ type Routes = Record<string, RouteConfig>;
 
 export const routes: Routes = {
   Home: { path: "/", component: Home },
-  Login: { path: "/login", component: Login },
-  Item: { path: "/items/:id,", component: Item },
-  NewItem: { path: "/items/new,", component: NewItem },
+
+  LogIn: { path: "/login", component: LogIn },
+  SignUp: { path: "/signup", component: SignUp },
+  // 프로필 페이지에서 로그아웃 가능
   Profile: { path: "/profile", component: Profile },
+
+  Boards: { path: "/boards/,", component: Boards },
+  CreateBoard: { path: "/boards/create,", component: CreateBoard },
+  // 보드 1개 단일 확인에서 삭제/수정 기능
+  Board: { path: "/boards/:id", component: Board },
+  UpdateBoard: { path: "/boards/update/:id", component: UpdateBoard },
 };
