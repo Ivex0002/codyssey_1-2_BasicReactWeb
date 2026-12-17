@@ -10,3 +10,8 @@ export interface Board {
 export interface BoardWithUser extends Board {
   user: Profile;
 }
+
+export interface BoardPage {
+  data: BoardWithUser[];
+  totalPages: number;
+}

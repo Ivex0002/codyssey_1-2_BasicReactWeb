@@ -1,10 +1,9 @@
-import type { Board, BoardWithUser } from "../types/Board";
+import type { Board, BoardPage, BoardWithUser } from "../types/Board";
 
 export type ApiLinks = {
   board: {
     POST: (payload: Omit<Board, "id">) => BoardWithUser;
-    // 페이지네이션?
-    GET: () => BoardWithUser[];
+    GET: (page: number) => BoardPage;
     (id: number): {
       GET: () => BoardWithUser;
       PUT: (
