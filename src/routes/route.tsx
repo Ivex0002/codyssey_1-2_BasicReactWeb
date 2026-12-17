@@ -1,7 +1,7 @@
 import type { ComponentType } from "react";
 import { LogIn } from "../pages/Login";
 import { Board } from "../pages/Board";
-import { CreateBoard } from "../pages/NewBoard";
+import { CreateBoard } from "../pages/CreateBoard";
 import { Profile } from "../pages/Profile";
 import { Home } from "../pages/Home";
 import { SignUp } from "../pages/SignUp";
@@ -28,4 +28,21 @@ export const routes: Routes = {
   // 보드 1개 단일 확인에서 삭제/수정 기능
   Board: { path: "/boards/:id", component: Board },
   UpdateBoard: { path: "/boards/update/:id", component: UpdateBoard },
-};
+} as const;
+
+export function getNavMenu(isLoggedIn: boolean) {
+  const userMenu = isLoggedIn
+    ? {
+        Profile: routes.Profile,
+      }
+    : {
+        LogIn: routes.LogIn,
+      };
+
+  return {
+    Home: routes.Home,
+    Boards: routes.Boards,
+    CreateBoard: routes.CreateBoard,
+    ...userMenu,
+  };
+}
