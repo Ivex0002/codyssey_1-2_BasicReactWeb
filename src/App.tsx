@@ -1,6 +1,6 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { routes } from "./routes/route";
-import { MainLayout } from "./components/MainLayout";
+import { MainLayout } from "./components/layout/MainLayout";
 import { Init } from "./components/Init";
 
 export function App() {

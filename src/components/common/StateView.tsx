@@ -50,11 +50,11 @@ export default function StateView({
     <section className="flex min-h-60 w-full flex-col items-center justify-center gap-3 rounded-xl p-6 text-center">
       <Icon size={36} className={iconClass} />
 
-      <h3 className="text-base font-semibold text-gray-800 dark:text-gray-100">
+      <h3 className="text-base font-semibold text-gray-800">
         {title ?? content.title}
       </h3>
 
-      <p className="text-sm text-gray-500 dark:text-gray-400">
+      <p className="text-sm text-gray-500">
         {description ?? content.description}
       </p>
 
@@ -62,7 +62,7 @@ export default function StateView({
         <button
           type="button"
           onClick={onRetry}
-          className="mt-2 rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-500 dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800"
+          className="mt-2 rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-500"
         >
           다시 시도
         </button>
