@@ -4,5 +4,9 @@ export interface Board {
   id: number;
   title: string;
   content: string;
+  user_id: string;
+}
+
+export interface BoardWithUser extends Board {
   user: Profile;
 }
