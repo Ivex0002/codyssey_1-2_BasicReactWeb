@@ -15,7 +15,7 @@ type RefreshAccessToken = {
 export const refreshAccessToken = async (): Promise<string | null> => {
   try {
     const refreshClient = axios.create({
-      baseURL: MY_URLS.BASE_URL,
+      baseURL: MY_URLS.SUPABASE_PROJECT_URL,
       withCredentials: true,
       headers: { "Content-Type": "application/json" },
       timeout: 10000,
