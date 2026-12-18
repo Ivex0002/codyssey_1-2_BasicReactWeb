@@ -10,6 +10,7 @@
   "remoteUser": "node",
   "postCreateCommand": "npm ci",
   "postStartCommand": "if [ ! -d node_modules ]; then npm ci; fi",
+  "waitFor": "postStartCommand",
   "customizations": {
     "vscode": {
       "extensions": [
