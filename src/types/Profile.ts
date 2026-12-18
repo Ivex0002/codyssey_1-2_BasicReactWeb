@@ -1,7 +1,7 @@
 export interface Profile {
-  id: string;
+  user_id: string;
   nickname: string;
   email: string;
   profileImage: string | null;
-  createdAt: string;
+  created_at: string;
 }

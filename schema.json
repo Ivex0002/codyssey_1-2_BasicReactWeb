@@ -1,13 +1,20 @@
 {
-  "public.board": {
-    "id": "integer",
-    "title": "text",
-    "content": "text",
-    "user_id": "uuid"
-  },
   "auth.users": {
     "id": "uuid",
     "email": "varchar(255)",
+    "created_at": "timestamptz"
+  },
+  "public.board": {
+    "id": "integer",
+    "title": "varchar(255)",
+    "content": "text",
+    "user_id": "uuid"
+  },
+  "public.profile": {
+    "user_id": "uuid",
+    "nickname": "varchar(255)",
+    "email": "varchar(255)",
+    "profileImage": "text",
     "created_at": "timestamptz"
   }
 }
