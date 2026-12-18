@@ -17,7 +17,8 @@
         "bradlc.vscode-tailwindcss",
         "esbenp.prettier-vscode",
         "ms-ceintl.vscode-language-pack-ko",
-        "therobertsmith.file-combine"
+        "therobertsmith.file-combine",
+        "ckolkman.vscode-postgres"
       ]
     }
   }
