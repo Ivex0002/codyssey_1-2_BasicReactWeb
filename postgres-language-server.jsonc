@@ -1,0 +1,28 @@
+{
+  "$schema": "https://pg-language-server.com/latest/schema.json",
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "recommended": true,
+      "banDropColumn": "off",
+      "preferBigInt": {
+        "level": "warn",
+        "options": { "checkSmallint": false },
+      },
+    },
+    "groups": {
+      "safety": "warn",
+      "style": "off",
+    },
+  },
+  "typecheck": {
+    "enabled": true,
+  },
+  "plpgsqlCheck": {
+    "enabled": true,
+  },
+  "format": {
+    "enabled": true,
+    "keywordCase": "lower",
+  },
+}
