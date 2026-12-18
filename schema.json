@@ -13,8 +13,6 @@
   "public.profile": {
     "user_id": "uuid",
     "nickname": "varchar(255)",
-    "email": "varchar(255)",
-    "profileImage": "text",
-    "created_at": "timestamptz"
+    "profile_image": "text"
   }
 }
