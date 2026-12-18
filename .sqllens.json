@@ -1,0 +1,5 @@
+{
+  "dialects": [{ "files": "tsql/**/*.sql", "dialect": "tsql" }],
+  "default": "postgres",
+  "schema": "schema.json"
+}

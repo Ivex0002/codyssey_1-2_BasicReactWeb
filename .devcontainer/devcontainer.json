@@ -18,8 +18,9 @@
         "esbenp.prettier-vscode",
         "ms-ceintl.vscode-language-pack-ko",
         "therobertsmith.file-combine",
-        "ckolkman.vscode-postgres"
+        "ckolkman.vscode-postgres",
         // "Supabase.postgrestools"
+        "nickeolofsson.sqllens-vscode"
       ]
     }
   }

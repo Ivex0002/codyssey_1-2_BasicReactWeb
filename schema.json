@@ -1,0 +1,13 @@
+{
+  "public.board": {
+    "id": "integer",
+    "title": "text",
+    "content": "text",
+    "user_id": "uuid"
+  },
+  "auth.users": {
+    "id": "uuid",
+    "email": "varchar(255)",
+    "created_at": "timestamptz"
+  }
+}
