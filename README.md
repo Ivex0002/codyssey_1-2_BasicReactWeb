@@ -112,11 +112,11 @@ Supabase/Firebase Auth로 로그인 흐름을 붙이고, 보호 라우트를 적
 
 # 확장 목록
 
-| id                                | 기능                                       |
-| --------------------------------- | ------------------------------------------ |
-| bradlc.vscode-tailwindcss         | 문서 꾸미기                                |
-| esbenp.prettier-vscode            | js/ts 포맷터                               |
-| ms-ceintl.vscode-language-pack-ko | vscode 한국어                              |
-| therobertsmith.file-combine       | 여러 파일 단일 텍스트로 복사               |
-| ckolkman.vscode-postgres          | 편집기-db 연결                             |
-| nickeolofsson.sqllens-vscode      | sql 문법 추천 및 schema 기반 정적 자동완성 |
+| id                                | 기능                                                                             |
+| --------------------------------- | -------------------------------------------------------------------------------- |
+| bradlc.vscode-tailwindcss         | 문서 꾸미기                                                                      |
+| esbenp.prettier-vscode            | js/ts 포맷터                                                                     |
+| ms-ceintl.vscode-language-pack-ko | vscode 한국어                                                                    |
+| therobertsmith.file-combine       | 여러 파일 단일 텍스트로 복사                                                     |
+| ckolkman.vscode-postgres          | 편집기-db 연결                                                                   |
+| nickeolofsson.sqllens-vscode      | `.sqllens.json`으로 기본 설정 => sql 문법 검사, `schema.json` 기반 정적 자동완성 |
