@@ -20,7 +20,8 @@
         "therobertsmith.file-combine",
         "ckolkman.vscode-postgres",
         // "Supabase.postgrestools"
-        "nickeolofsson.sqllens-vscode"
+        "nickeolofsson.sqllens-vscode",
+        "denoland.vscode-deno"
       ]
     }
   }
