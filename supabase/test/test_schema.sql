@@ -43,5 +43,11 @@
 -- npx supabase migration new file_name
 -- npx supabase migration new create_profile
 
+-- Edge Function 생성
+-- npx supabase functions new file_name
+-- npx supabase functions new board
+
 -----------------------------------------------------------------
 
+-- api 테스트용 웹
+-- https://hoppscotch.io/
