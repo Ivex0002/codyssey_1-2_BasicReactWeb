@@ -19,3 +19,6 @@ RUN npm install --global npm@11.21.3
 WORKDIR /workspace
 
 USER node
+
+RUN git config --global user.name "garam" \
+    && git config --global user.email "garam199803@gmail.com"
