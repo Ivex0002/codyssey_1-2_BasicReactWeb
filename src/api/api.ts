@@ -9,7 +9,7 @@ import { supabase } from "./supabase";
 export const tokenManager = new TokenManager(supabase);
 export const apiFactory = new ApiClientFactory(tokenManager);
 export const httpClient = apiFactory.createHttpClient(
-  MY_URLS.SUPABASE_PROJECT_URL,
+  MY_URLS.SUPABASE_FUNCTION_URL,
 );
 const requestExecutor = httpClient.getRequestExecutor();
 

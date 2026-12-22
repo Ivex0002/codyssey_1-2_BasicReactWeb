@@ -3,7 +3,7 @@ import { MY_URLS } from "@myurls";
 
 // 인증이 필요 없는 get 등의 함수에 쓸 임시 클라이언트
 export const supabase_public = createClient(
-  MY_URLS.SUPABASE_PROJECT_URL,
+  MY_URLS.SUPABASE_FUNCTION_URL,
   MY_URLS.PUBLISHABLE_URL,
   {
     auth: {
