@@ -1,6 +1,10 @@
 import type { Board, BoardPage, BoardWithUser } from "../types/Board";
 import type { SupabaseAuthUser } from "../types/SupabaseAuthUser";
 
+// todo
+// board : get, post 는 작성 완료함
+//    (id) : get, put, del 작성 해야함
+// auth 는 기본 제공 템플릿대로 로그인, 로그아웃, 회원가입, 탈퇴 작성 필요함
 export type ApiLinks = {
   functions: {
     v1: {
