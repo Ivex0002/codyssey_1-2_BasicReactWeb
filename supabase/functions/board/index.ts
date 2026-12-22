@@ -7,7 +7,7 @@ import { unwrap } from "../_shared/unwrap.ts";
 
 const PAGE_SIZE = 10;
 
-const app = new Hono();
+const app = new Hono().basePath("/board");
 
 app.onError((err, c) => {
   console.error(err);
@@ -90,4 +90,6 @@ app
     return c.json(data);
   });
 
-export default app;
+export default {
+  fetch: app.fetch,
+};
