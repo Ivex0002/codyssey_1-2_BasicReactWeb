@@ -69,8 +69,8 @@ app.get("/", async (c) => {
 });
 
 // jwt 인증 필요한 라우트
-app.use("*", useAuthSupabase())
-  .post("/", async (c) => {
+app
+  .post("/", useAuthSupabase(), async (c) => {
     const supabase = c.var.supabase;
     const claims = c.var.jwtClaims;
 
