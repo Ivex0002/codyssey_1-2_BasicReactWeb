@@ -13,7 +13,7 @@ app.onError((err, c) => {
   console.error(err);
 
   return c.json(
-    { message: err.message },
+    err,
     // 실제 서비스 시에는 유저 쪽에 에러 메시지 직접 노출 x
     // { message: "Internal Server Error" },
     500,
