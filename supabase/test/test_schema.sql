@@ -39,6 +39,12 @@
 -- npx supabase db push --dry-run --remote
 -- 마찬가지로 "--remote" 옵션이 없다면 로컬 db에 push 됨
 
+-- 로컬 supabase/functions 전체 업로드
+-- npx supabase functions deploy
+
+-- 로컬 supabase/functions/board 만 업로드
+-- npx supabase functions deploy board
+
 -- 파일 생성 명령어
 -- npx supabase migration new file_name
 -- npx supabase migration new create_profile
