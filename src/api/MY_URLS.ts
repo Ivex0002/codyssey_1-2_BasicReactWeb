@@ -4,9 +4,17 @@ export const MY_URLS = {
   PUBLISHABLE_URL: "sb_publishable_zpsyNsx4_bZv2vSNdixJxA_FAYVEUI5",
 };
 
+// --------------------------------------------------------------
 // 테스트용
-// https://karbpepfwsaakrzfjdah.supabase.co
 
+// 기본
+// https://karbpepfwsaakrzfjdah.supabase.co
+// --------------------------------------------------------------
+// 보드
+// https://karbpepfwsaakrzfjdah.supabase.co/functions/v1/board
+// --------------------------------------------------------------
+// 로그인
+// https://karbpepfwsaakrzfjdah.supabase.co/auth/v1/signup
 // apikey: sb_publishable_zpsyNsx4_bZv2vSNdixJxA_FAYVEUI5
 // Content-Type: application/json
 
@@ -15,3 +23,4 @@ export const MY_URLS = {
 //   "email": "test_user2@example.com",
 //   "password": "~~~"
 // }
+// --------------------------------------------------------------
