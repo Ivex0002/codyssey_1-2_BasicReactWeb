@@ -3,7 +3,9 @@
   "specifiers": {
     "jsr:@hono/hono@*": "5.0.3",
     "jsr:@supabase/functions-js@2": "2.120.1",
+    "npm:@supabase/middleware@1": "1.0.0",
     "npm:@supabase/server@1": "1.10.0_@supabase+supabase-js@2.120.1",
+    "npm:@supabase/supabase-js@2": "2.120.1",
     "npm:openai@^4.52.5": "4.104.0"
   },
   "jsr": {
@@ -296,7 +298,9 @@
     "dependencies": [
       "jsr:@hono/hono@*",
       "jsr:@supabase/functions-js@2",
-      "npm:@supabase/server@1"
+      "npm:@supabase/middleware@1",
+      "npm:@supabase/server@1",
+      "npm:@supabase/supabase-js@2"
     ]
   }
 }

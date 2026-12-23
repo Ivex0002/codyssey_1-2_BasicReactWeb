@@ -1,46 +1,48 @@
-// Follow this setup guide to integrate the Deno language server with your editor:
-// https://deno.land/manual/getting_started/setup_your_environment
-// This enables autocomplete, go to definition, etc.
+import { Hono } from "hono";
+import { getUserProfile } from "../_shared/getUserProfile.ts";
+import { useAuthSupabase } from "../_shared/useAuthSupabase.ts";
+import { Profile } from "@mytypes/Profile.ts";
+import { unwrap } from "../_shared/unwrap.ts";
 
-// Setup type definitions for built-in Supabase Runtime APIs
-import "@supabase/functions-js/edge-runtime.d.ts";
-import { withSupabase } from "@supabase/server";
+const app = new Hono().basePath("/profile");
 
-console.log("Hello from Functions!");
+// =====================================================
+// jwt 인증 불필요한 라우트
+// =====================================================
+app.get("/:id", async (c) => {
+  const userId = c.req.param("id");
 
-// This endpoint uses 'publishable' | 'secret' access, apiKey is required.
-// Use publishable for Client-facing, key-validated endpoints
-// Use secret for Server-to-server, internal calls
+  const profile = await getUserProfile(userId);
+
+  return c.json(profile);
+});
+
+// =====================================================
+// jwt 인증 필요한 라우트
+// =====================================================
+app.patch("/", useAuthSupabase(), async (c) => {
+  const supabase = c.var.supabase;
+  const claims = c.var.jwtClaims;
+
+  const body: Partial<Pick<Profile, "nickname" | "profile_image">> = await c.req
+    .json();
+
+  if (Object.keys(body).length === 0) {
+    return c.json({ error: "No fields to update" }, 400);
+  }
+
+  const rawProfile = await unwrap(
+    supabase.from("profile").update(body).eq("user_id", claims.sub).select(
+      "user_id, nickname, profile_image",
+    ).maybeSingle().overrideTypes<Profile, { merge: false }>(),
+  );
+
+  if (!rawProfile.data) {
+    return c.json({ error: "Profile not found" }, 404);
+  }
+
+  return c.json(rawProfile.data);
+});
 export default {
-  fetch: withSupabase({ auth: ["publishable", "secret"] }, async (req, ctx) => {
-    // Called by another service with a secret key
-    // ctx.supabaseAdmin bypasses RLS — use for privileged operations
-    /*
-    if (ctx.authMode === "secret") {
-      const { user_id } = await req.json();
-      const { data } = await ctx.supabaseAdmin.auth.admin.getUserById(user_id);
-
-      return Response.json({
-        email: data?.user?.email,
-      });
-    }
-    */
-
-    const { name } = await req.json();
-
-    return Response.json({
-      message: `Hello ${name}!`,
-    });
-  }),
+  fetch: app.fetch,
 };
-
-/* To invoke locally:
-
-  1. Run `supabase start` (see: https://supabase.com/docs/reference/cli/supabase-start)
-  2. Make an HTTP request:
-
-  curl -i --location --request POST 'http://127.0.0.1:54321/functions/v1/profile' \
-    --header 'apiKey: sb_publishable_ACJWlzQHlZjBrEguHvfOxg_3BJgxAaH' \
-    --data '{"name":"Functions"}'
-
-*/

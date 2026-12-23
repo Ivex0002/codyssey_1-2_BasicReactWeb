@@ -21,11 +21,11 @@ export type ApiLinks = {
         };
       };
       profile: {
+        PATCH: (
+          payload: Partial<Pick<Profile, "nickname" | "profile_image">>,
+        ) => Profile;
         (user_id: string): {
           GET: () => Profile;
-          PATCH: (
-            payload: Partial<Pick<Profile, "nickname" | "profile_image">>,
-          ) => Profile;
         };
       };
     };
