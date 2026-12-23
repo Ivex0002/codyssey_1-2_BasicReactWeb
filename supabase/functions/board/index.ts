@@ -25,7 +25,10 @@ app.onError((err, c) => {
 });
 
 // Supabase Edge Function의 verify_jwt 설정이 비활성화 되었는지 확인 필요!!!
+
+// =====================================================
 // jwt 인증 불필요한 라우트
+// =====================================================
 app.get("/", async (c) => {
   const page = Math.max(1, Number(c.req.query("page")) || 1);
   const from = (page - 1) * PAGE_SIZE;
@@ -72,7 +75,12 @@ app.get("/", async (c) => {
   return c.json(result);
 });
 
+app.get("/:id", async (c) => {
+});
+
+// =====================================================
 // jwt 인증 필요한 라우트
+// =====================================================
 app
   .post("/", useAuthSupabase(), async (c) => {
     const supabase = c.var.supabase;

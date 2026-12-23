@@ -2,7 +2,7 @@ import { createClient } from "@supabase/supabase-js";
 import { MY_URLS } from "./MY_URLS";
 
 export const supabase = createClient(
-  MY_URLS.SUPABASE_RESTFUL_URL,
+  MY_URLS.SUPABASE_ENDPOINT_URL,
   MY_URLS.PUBLISHABLE_URL,
   {
     auth: {
