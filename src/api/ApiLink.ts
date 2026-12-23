@@ -13,7 +13,7 @@ export type ApiLinks = {
         GET: (page: number) => BoardPage;
         (id: number): {
           GET: () => BoardWithUser;
-          PUT: (
+          PATCH: (
             payload: Partial<Pick<Board, "title" | "content">>,
           ) => BoardWithUser;
           Delete: () => string;

@@ -27,6 +27,7 @@
 
 -- 프로젝트 연결
 -- npx supabase link --project-ref 프로젝트_REFERENCE_ID 
+-- npx supabase link --project-ref karbpepfwsaakrzfjdah
 -- 프로젝트_REFERENCE_ID 는 supabase 웹에서 프로젝트 url의 
 -- https://supabase.com/dashboard/project/여기 에 해당함
 

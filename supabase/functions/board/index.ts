@@ -102,15 +102,7 @@ app.get("/:id", async (c) => {
   const board = rawBoard.data;
   const userId = board.user_id;
 
-  const rawProfile = await unwrap(
-    supabase_public.from("profile").select("user_id, nickname, profile_image")
-      .eq("user_id", userId).maybeSingle().overrideTypes<
-      Profile,
-      { merge: false }
-    >(),
-  );
-
-  const profile = rawProfile.data ?? {} as Profile;
+  const profile = await _get_user_profile(userId);
 
   const result: BoardWithUser = {
     ...board,
@@ -144,6 +136,58 @@ app
     return c.json(data);
   });
 
+app.patch("/:id", useAuthSupabase(), async (c) => {
+  const supabase = c.var.supabase;
+  const claims = c.var.jwtClaims;
+  const boardId = Number(c.req.param("id"));
+
+  const body: Partial<Pick<Board, "title" | "content">> = await c.req.json();
+
+  if (Object.keys(body).length === 0) {
+    return c.json({ error: "No fields to update" }, 400);
+  }
+
+  const rawBoard = await unwrap(
+    supabase.from("board").update(body).eq("id", boardId).eq(
+      "user_id",
+      claims.sub,
+    ).select("id, title, content, user_id").maybeSingle().overrideTypes<
+      Board,
+      { merge: false }
+    >(),
+  );
+
+  if (!rawBoard.data) {
+    return c.json({ error: "Board not found" }, 404);
+  }
+
+  const board = rawBoard.data;
+  const userId = board.user_id;
+
+  const profile = await _get_user_profile(userId);
+
+  const result: BoardWithUser = {
+    ...board,
+    user: profile,
+  };
+
+  return c.json(result);
+});
+
 export default {
   fetch: app.fetch,
 };
+
+async function _get_user_profile(user_id: string) {
+  const rawProfile = await unwrap(
+    supabase_public.from("profile").select("user_id, nickname, profile_image")
+      .eq("user_id", user_id).maybeSingle().overrideTypes<
+      Profile,
+      { merge: false }
+    >(),
+  );
+
+  const profile = rawProfile.data ??
+    { user_id, nickname: "Profile not found", profile_image: null } as Profile;
+  return profile;
+}
