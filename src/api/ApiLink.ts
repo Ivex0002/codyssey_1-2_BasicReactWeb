@@ -16,7 +16,7 @@ export type ApiLinks = {
           PATCH: (
             payload: Partial<Pick<Board, "title" | "content">>,
           ) => BoardWithUser;
-          Delete: () => string;
+          Delete: () => { success: boolean };
         };
       };
     };

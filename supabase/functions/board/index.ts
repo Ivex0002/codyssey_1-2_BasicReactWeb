@@ -102,7 +102,7 @@ app.get("/:id", async (c) => {
   const board = rawBoard.data;
   const userId = board.user_id;
 
-  const profile = await _get_user_profile(userId);
+  const profile = await get_user_profile(userId);
 
   const result: BoardWithUser = {
     ...board,
@@ -164,7 +164,7 @@ app.patch("/:id", useAuthSupabase(), async (c) => {
   const board = rawBoard.data;
   const userId = board.user_id;
 
-  const profile = await _get_user_profile(userId);
+  const profile = await get_user_profile(userId);
 
   const result: BoardWithUser = {
     ...board,
@@ -174,11 +174,36 @@ app.patch("/:id", useAuthSupabase(), async (c) => {
   return c.json(result);
 });
 
+app.delete("/:id", useAuthSupabase(), async (c) => {
+  const supabase = c.var.supabase;
+  const claims = c.var.jwtClaims;
+  const boardId = Number(c.req.param("id"));
+
+  if (!Number.isInteger(boardId)) {
+    return c.json({ error: "Invalid board ID" }, 400);
+  }
+
+  const rawDel = await unwrap(
+    supabase.from("board").delete().eq("id", boardId).eq(
+      "user_id",
+      claims.sub,
+    ).select("id")
+      .maybeSingle()
+      .overrideTypes<Pick<Board, "id">, { merge: false }>(),
+  );
+
+  if (!rawDel.data) {
+    return c.json({ error: "Board not found" }, 404);
+  }
+
+  return c.json({ success: true });
+});
+
 export default {
   fetch: app.fetch,
 };
 
-async function _get_user_profile(user_id: string) {
+async function get_user_profile(user_id: string) {
   const rawProfile = await unwrap(
     supabase_public.from("profile").select("user_id, nickname, profile_image")
       .eq("user_id", user_id).maybeSingle().overrideTypes<
