@@ -4,6 +4,7 @@ import type { Board, BoardPage, BoardWithUser } from "@mytypes/Board.ts";
 import { useAuthSupabase } from "../_shared/useAuthSupabase.ts";
 import { supabase_public } from "../_shared/supabase.ts";
 import { unwrap } from "../_shared/unwrap.ts";
+import { Profile } from "@mytypes/Profile.ts";
 
 const PAGE_SIZE = 10;
 
@@ -29,6 +30,8 @@ app.onError((err, c) => {
 // =====================================================
 // jwt 인증 불필요한 라우트
 // =====================================================
+
+// 보드 목록 불러오기
 app.get("/", async (c) => {
   const page = Math.max(1, Number(c.req.query("page")) || 1);
   const from = (page - 1) * PAGE_SIZE;
@@ -52,7 +55,7 @@ app.get("/", async (c) => {
       supabase_public
         .from("profile")
         .select("user_id, nickname, profile_image")
-        .in("user_id", userIds),
+        .in("user_id", userIds).overrideTypes<Profile[], { merge: false }>(),
     )
     : { data: [] };
 
@@ -75,7 +78,46 @@ app.get("/", async (c) => {
   return c.json(result);
 });
 
+// 보드 하나 불러오기
 app.get("/:id", async (c) => {
+  const boardId = Number(c.req.param("id"));
+
+  if (!Number.isInteger(boardId)) {
+    return c.json({ error: "Invalid board ID" }, 400);
+  }
+
+  const rawBoard = await unwrap(
+    supabase_public.from("board").select("id, title, content, user_id").eq(
+      "id",
+      boardId,
+    ).maybeSingle().overrideTypes<Board, { merge: false }>(),
+  );
+
+  // unwrap 에서 한번 잡히긴 함
+  // 안전을 위해 null 일때 하나 추가
+  if (!rawBoard.data) {
+    return c.json({ error: "Board not found" }, 404);
+  }
+
+  const board = rawBoard.data;
+  const userId = board.user_id;
+
+  const rawProfile = await unwrap(
+    supabase_public.from("profile").select("user_id, nickname, profile_image")
+      .eq("user_id", userId).maybeSingle().overrideTypes<
+      Profile,
+      { merge: false }
+    >(),
+  );
+
+  const profile = rawProfile.data ?? {} as Profile;
+
+  const result: BoardWithUser = {
+    ...board,
+    user: profile,
+  };
+
+  return c.json(result);
 });
 
 // =====================================================
