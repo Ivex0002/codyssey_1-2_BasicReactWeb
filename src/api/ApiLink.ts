@@ -1,4 +1,5 @@
 import type { Board, BoardPage, BoardWithUser } from "../types/Board";
+import type { Profile } from "../types/Profile";
 import type { SupabaseAuthUser } from "../types/SupabaseAuthUser";
 
 // todo
@@ -16,7 +17,15 @@ export type ApiLinks = {
           PATCH: (
             payload: Partial<Pick<Board, "title" | "content">>,
           ) => BoardWithUser;
-          Delete: () => { success: boolean };
+          DELETE: () => { success: boolean };
+        };
+      };
+      profile: {
+        (user_id: string): {
+          GET: () => Profile;
+          PATCH: (
+            payload: Partial<Pick<Profile, "nickname" | "profile_image">>,
+          ) => Profile;
         };
       };
     };
