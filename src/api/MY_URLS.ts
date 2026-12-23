@@ -10,6 +10,8 @@ export const MY_URLS = {
 // 기본 v
 // https://karbpepfwsaakrzfjdah.supabase.co
 // --------------------------------------------------------------
+// 보드
+
 // 보드 목록 v
 // https://karbpepfwsaakrzfjdah.supabase.co/functions/v1/board
 // GET
@@ -24,6 +26,27 @@ export const MY_URLS = {
 // 보드 생성
 // https://karbpepfwsaakrzfjdah.supabase.co/functions/v1/board
 // POST
+// --------------------------------------------------------------
+// 프로필
+
+// 프로필 생성은 supabase 측 auth 와 연동됨
+
+// 프로필 1개 확인 v
+// https://karbpepfwsaakrzfjdah.supabase.co/functions/v1/profile
+// GET
+
+// params
+// id : a306a05f-b51b-4e0f-9891-1f4f69b37ccd
+
+// 프로필 1개 변경
+// https://karbpepfwsaakrzfjdah.supabase.co/functions/v1/profile
+// PATCH
+
+// body
+// {
+//   "nickname" : "",
+//   "profile_image" : ""
+// }
 // --------------------------------------------------------------
 // 로그인 v
 // https://karbpepfwsaakrzfjdah.supabase.co/auth/v1/signup
