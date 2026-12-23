@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { api } from "../api/api";
 
+// todo cors 때문에 로컬호스트 요청이 막힘
+// >> proxy
 export function Test() {
   const [result, setResult] = useState<any>(null);
 
