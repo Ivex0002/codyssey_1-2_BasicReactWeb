@@ -37,8 +37,11 @@ export type ApiLinks = {
       "token?grant_type=password": {
         POST: (payload: EmailPassword) => SupabaseLogin;
       };
-      // 기본 제공되는 supabase auth
-      // 프로필 내용은 x
+      // supabase auth + custom profile(트리거) 형태이기 때문에 회원가입시 총 2개 과정이 필요함
+      // signup().then(profile.PATCH())
+      // supabase auth 디폴트 설정이 회원가입시에는 엑세스 토큰 미발급임
+      // https://supabase.com/dashboard/project/karbpepfwsaakrzfjdah/auth/providers
+      // 여기서 confirm email 비활성화 해야됨
       signup: {
         POST: (payload: EmailPassword) => SupabaseSignup;
       };
