@@ -46,13 +46,13 @@
 -- 로컬 supabase/functions/board 만 업로드
 -- npx supabase functions deploy board
 
--- 파일 생성 명령어
+-- migration 파일 생성 명령어
 -- npx supabase migration new file_name
 -- npx supabase migration new create_profile
 
 -- Edge Function 생성
 -- npx supabase functions new file_name
--- npx supabase functions new board
+-- npx supabase functions new profile
 
 -----------------------------------------------------------------
 
