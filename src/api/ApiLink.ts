@@ -11,22 +11,24 @@ export type ApiLinks = {
   functions: {
     v1: {
       board: {
-        POST: (payload: Omit<Board, "id" | "user_id">) => BoardWithUser;
-        GET: (page: number) => BoardPage;
+        POST: (
+          payload: Omit<Board, "id" | "user_id">,
+        ) => { res: BoardWithUser };
+        GET: (page: number) => { res: BoardPage };
         (id: number): {
-          GET: () => BoardWithUser;
+          GET: () => { res: BoardWithUser };
           PATCH: (
             payload: Partial<Pick<Board, "title" | "content">>,
-          ) => BoardWithUser;
-          DELETE: () => { success: boolean };
+          ) => { res: BoardWithUser };
+          DELETE: () => { res: { success: boolean } };
         };
       };
       profile: {
         PATCH: (
           payload: Partial<Pick<Profile, "nickname" | "profile_image">>,
-        ) => Profile;
+        ) => { res: Profile };
         (user_id: string): {
-          GET: () => Profile;
+          GET: () => { res: Profile };
         };
       };
     };
@@ -35,7 +37,7 @@ export type ApiLinks = {
     v1: {
       // login
       "token?grant_type=password": {
-        POST: (payload: EmailPassword) => SupabaseLogin;
+        POST: (payload: EmailPassword) => { res: SupabaseLogin };
       };
       // supabase auth + custom profile(트리거) 형태이기 때문에 회원가입시 총 2개 과정이 필요함
       // signup().then(profile.PATCH())
@@ -43,15 +45,15 @@ export type ApiLinks = {
       // https://supabase.com/dashboard/project/karbpepfwsaakrzfjdah/auth/providers
       // 여기서 confirm email 비활성화 해야됨
       signup: {
-        POST: (payload: EmailPassword) => SupabaseSignup;
+        POST: (payload: EmailPassword) => { res: SupabaseSignup };
       };
       logout: {
-        POST: () => null;
+        POST: () => { res: null };
       };
       admin: {
         users: {
           // 실제 나오는 데이터 보고 타입 맞추기
-          DELETE: (user_id: string) => null;
+          DELETE: (user_id: string) => { res: null };
         };
       };
     };

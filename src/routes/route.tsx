@@ -7,6 +7,7 @@ import { Home } from "../pages/Home";
 import { SignUp } from "../pages/SignUp";
 import { Boards } from "../pages/Boards";
 import { UpdateBoard } from "../pages/UpdateBoard";
+import { Test } from "../pages/Test";
 
 interface RouteConfig {
   path: string;
@@ -17,6 +18,8 @@ type Routes = Record<string, RouteConfig>;
 
 export const routes: Routes = {
   Home: { path: "/", component: Home },
+
+  Test: { path: "/test", component: Test },
 
   LogIn: { path: "/login", component: LogIn },
   SignUp: { path: "/signup", component: SignUp },
