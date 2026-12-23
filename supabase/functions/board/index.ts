@@ -5,6 +5,7 @@ import { useAuthSupabase } from "../_shared/useAuthSupabase.ts";
 import { supabase_public } from "../_shared/supabase.ts";
 import { unwrap } from "../_shared/unwrap.ts";
 import { Profile } from "@mytypes/Profile.ts";
+import { getUserProfile } from "../_shared/getUserProfile.ts";
 
 const PAGE_SIZE = 10;
 
@@ -102,7 +103,7 @@ app.get("/:id", async (c) => {
   const board = rawBoard.data;
   const userId = board.user_id;
 
-  const profile = await get_user_profile(userId);
+  const profile = await getUserProfile(userId);
 
   const result: BoardWithUser = {
     ...board,
@@ -164,7 +165,7 @@ app.patch("/:id", useAuthSupabase(), async (c) => {
   const board = rawBoard.data;
   const userId = board.user_id;
 
-  const profile = await get_user_profile(userId);
+  const profile = await getUserProfile(userId);
 
   const result: BoardWithUser = {
     ...board,
@@ -202,17 +203,3 @@ app.delete("/:id", useAuthSupabase(), async (c) => {
 export default {
   fetch: app.fetch,
 };
-
-async function get_user_profile(user_id: string) {
-  const rawProfile = await unwrap(
-    supabase_public.from("profile").select("user_id, nickname, profile_image")
-      .eq("user_id", user_id).maybeSingle().overrideTypes<
-      Profile,
-      { merge: false }
-    >(),
-  );
-
-  const profile = rawProfile.data ??
-    { user_id, nickname: "Profile not found", profile_image: null } as Profile;
-  return profile;
-}
