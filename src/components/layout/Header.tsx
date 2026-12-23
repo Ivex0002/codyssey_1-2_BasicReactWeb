@@ -1,5 +1,5 @@
 import { FloatingBox } from "vive-floating-box";
-import githubIcon from "../asset/github.png";
+import githubIcon from "../../asset/github.png";
 import { HamburgerButton } from "../buttons/HamburgerButton";
 
 export function Header() {
