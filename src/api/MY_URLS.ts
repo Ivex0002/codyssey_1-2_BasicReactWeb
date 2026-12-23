@@ -49,7 +49,7 @@ export const MY_URLS = {
 // }
 // --------------------------------------------------------------
 // 로그인 v
-// https://karbpepfwsaakrzfjdah.supabase.co/auth/v1/signup
+// https://karbpepfwsaakrzfjdah.supabase.co/auth/v1/token?grant_type=password
 // POST
 
 // header
@@ -59,6 +59,25 @@ export const MY_URLS = {
 // body
 // {
 //   "email": "test_user2@example.com",
-//   "password": "~~~"
+//   "password": "~"
 // }
+
+// 로그아웃
+// https://karbpepfwsaakrzfjdah.supabase.co/auth/v1/logout
+// POST
+
+// header
+// Access Token
+
+// 회원가입
+// https://karbpepfwsaakrzfjdah.supabase.co/auth/v1/signup
+// POST
+
+// body
+// {
+//   "email": "test_user2@example.com",
+//   "password": "~"
+// }
+
+// 회원탈퇴
 // --------------------------------------------------------------

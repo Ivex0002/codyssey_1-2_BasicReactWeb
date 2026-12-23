@@ -1,6 +1,7 @@
+import type { EmailPassword } from "../types/AuthForm";
 import type { Board, BoardPage, BoardWithUser } from "../types/Board";
 import type { Profile } from "../types/Profile";
-import type { SupabaseAuthUser } from "../types/SupabaseAuthUser";
+import type { SupabaseLogin, SupabaseSignup } from "../types/SupabaseAuthUser";
 
 // todo
 // board : get, post 는 작성 완료함
@@ -32,8 +33,23 @@ export type ApiLinks = {
   };
   auth: {
     v1: {
+      // login
+      "token?grant_type=password": {
+        POST: (payload: EmailPassword) => SupabaseLogin;
+      };
+      // 기본 제공되는 supabase auth
+      // 프로필 내용은 x
       signup: {
-        POST: () => SupabaseAuthUser;
+        POST: (payload: EmailPassword) => SupabaseSignup;
+      };
+      logout: {
+        POST: () => null;
+      };
+      admin: {
+        users: {
+          // 실제 나오는 데이터 보고 타입 맞추기
+          DELETE: (user_id: string) => null;
+        };
       };
     };
   };
