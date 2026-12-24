@@ -2,36 +2,31 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import type { BoardWithUser } from "../types/Board";
 import { api } from "../api/api";
-import StateView from "../components/common/StateView";
 import { ArrowLeft, FileText } from "lucide-react";
 import { ProfileImg } from "../components/common/ProfileImg";
+import {
+  RequestState,
+  type RequestStatus,
+} from "../components/common/RequestState";
 
 export function Board() {
   const { id } = useParams<{ id: string }>();
   const boardId = Number(id);
 
   const [board, setBoard] = useState<BoardWithUser | null>(null);
-  const [error, setError] = useState(false);
-  const [loading, setLoading] = useState(true);
+  const [status, setStatus] = useState<RequestStatus>("loading");
 
   const fetchBoard = async () => {
-    if (!id || !Number.isSafeInteger(boardId) || boardId < 1) {
-      setLoading(false);
-      return;
-    }
-
     try {
-      setLoading(true);
-      setError(false);
+      setStatus("loading");
 
       const data = await api.functions.v1.board(boardId).GET();
 
       setBoard(data);
+      setStatus("success");
     } catch (err) {
       console.error(err);
-      setError(true);
-    } finally {
-      setLoading(false);
+      setStatus("error");
     }
   };
 
@@ -39,22 +34,14 @@ export function Board() {
     fetchBoard();
   }, [id]);
 
-  if (loading) {
-    return <StateView type="loading" />;
-  }
-
-  if (error) {
-    return <StateView type="error" />;
-  }
-
   if (!board) {
-    return <StateView type="empty" />;
+    return <RequestState empty={true} />;
   }
 
   const { title, content, user } = board;
 
   return (
-    <>
+    <RequestState status={status}>
       <Link
         to="/boards"
         className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-gray-500 transition-colors hover:text-violet-600 dark:text-gray-400 dark:hover:text-violet-400"
@@ -113,6 +100,6 @@ export function Board() {
           </Link>
         </footer>
       </article>
-    </>
+    </RequestState>
   );
 }
