@@ -78,7 +78,7 @@ export function Board() {
 
           <Link
             to={`/profile/${user.user_id}`}
-            className="mt-6 w-fit py-3 px-5 rounded-2xl border border-gray-200 bg-white flex items-center gap-3 hover:-translate-y-1 transition-all duration-200  hover:border-violet-300 hover:shadow-lg hover:shadow-violet-500/5 dark:border-gray-800 dark:bg-gray-900 dark:hover:border-violet-500/50"
+            className="mt-6 w-fit max-w-120 py-3 px-5 truncate rounded-2xl border border-gray-200 bg-white flex items-center gap-3 hover:-translate-y-1 transition-all duration-200  hover:border-violet-300 hover:shadow-lg hover:shadow-violet-500/5 dark:border-gray-800 dark:bg-gray-900 dark:hover:border-violet-500/50"
             title={`${user.nickname}의 프로필 페이지로 이동합니다`}
           >
             <ProfileImg profile={user} size="11" />

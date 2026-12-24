@@ -8,10 +8,11 @@ interface ProfileImgProps {
 
 export function ProfileImg({ profile, size, className }: ProfileImgProps) {
   const { profile_image, nickname } = profile;
+  const baseClass = `size-${size} shrink-0 rounded-full ${className ?? ""}`;
   if (!profile_image)
     return (
       <div
-        className={`flex size-${size} items-center justify-center rounded-full bg-violet-100 font-semibold text-violet-600 dark:bg-violet-950 dark:text-violet-300 ${className}`}
+        className={`${baseClass} flex items-center justify-center bg-violet-100 font-semibold text-violet-600 dark:bg-violet-950 dark:text-violet-300`}
       >
         {nickname.charAt(0).toUpperCase()}
       </div>
@@ -20,7 +21,7 @@ export function ProfileImg({ profile, size, className }: ProfileImgProps) {
     <img
       src={profile_image}
       alt=""
-      className={`flex size-${size} items-center justify-center rounded-full bg-violet-100 font-semibold text-violet-600 dark:bg-violet-950 dark:text-violet-300 ${className}`}
+      className={`${baseClass} flex items-center justify-center bg-violet-100 font-semibold text-violet-600 dark:bg-violet-950 dark:text-violet-300`}
     />
   );
 }
