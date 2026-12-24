@@ -12,6 +12,6 @@ export interface BoardWithUser extends Board {
 }
 
 export interface BoardPage {
-  data: BoardWithUser[];
+  boards: BoardWithUser[];
   totalPages: number;
 }

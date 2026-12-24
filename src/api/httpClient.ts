@@ -55,13 +55,15 @@ export class HttpClient {
     method: Method,
     data?: Req,
     config?: AxiosRequestConfig,
-  ): Promise<AxiosResponse<Res>> {
-    return this.client.request<Res>({
+  ): Promise<Res> {
+    const res = await this.client.request<Res>({
       url,
       method,
       data,
       ...config,
     });
+
+    return res.data;
   }
 
   public getRequestExecutor(): RequestExecutor {

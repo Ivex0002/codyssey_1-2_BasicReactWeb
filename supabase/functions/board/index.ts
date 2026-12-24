@@ -72,7 +72,7 @@ app.get("/", async (c) => {
   }));
 
   const result: BoardPage = {
-    data: boardWithUserArr,
+    boards: boardWithUserArr,
     totalPages: Math.ceil((totalCount ?? 0) / PAGE_SIZE),
   };
 
