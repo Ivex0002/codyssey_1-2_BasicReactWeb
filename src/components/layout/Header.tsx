@@ -50,5 +50,7 @@ function GitIcon() {
   );
 }
 function Title() {
-  return <span className="text-3xl sm:text-6xl font-bold">AboutMe</span>;
+  return (
+    <span className="text-3xl sm:text-6xl font-bold">{document.title}</span>
+  );
 }
