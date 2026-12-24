@@ -6,10 +6,9 @@ interface ErrAndBackProps {
   description: string;
   time?: number;
 }
-export function ErrAndBack({ description, time }: ErrAndBackProps) {
+export function ErrAndBack({ description, time = 5 }: ErrAndBackProps) {
   const navigate = useNavigate();
-  const initT = time ?? 5;
-  const [t, setT] = useState(initT);
+  const [t, setT] = useState(time);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -18,12 +17,13 @@ export function ErrAndBack({ description, time }: ErrAndBackProps) {
 
     const timer = setTimeout(() => {
       navigate(-1);
-    }, initT * 1000);
+    }, time * 1000);
     return () => {
       clearInterval(interval);
       clearTimeout(timer);
     };
-  });
+  }, [time]);
+
   return (
     <StateView
       type="error"
