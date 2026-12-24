@@ -1,13 +1,10 @@
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import StateView from "./StateView";
 
-export type RequestStatus = "loading" | "error" | "success";
+type RequestStatus = "loading" | "error" | "success";
 
 interface RequestStateProps<T> {
   fetchFunction: () => Promise<T>;
-  // status?: RequestStatus;
-  // empty?: boolean;
-  // children?: ReactNode;
   children: (data: T) => ReactNode;
 }
 

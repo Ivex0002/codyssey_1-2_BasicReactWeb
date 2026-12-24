@@ -2,7 +2,7 @@ import type { ComponentType } from "react";
 import { LogIn } from "../pages/Login";
 import { Board } from "../pages/Board";
 import { CreateBoard } from "../pages/CreateBoard";
-import { Profile } from "../pages/Profile";
+import { Profile } from "../pages/profile/Profile";
 import { Home } from "../pages/Home";
 import { SignUp } from "../pages/SignUp";
 import { Boards } from "../pages/Boards";
