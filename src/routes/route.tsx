@@ -24,7 +24,7 @@ export const routes: Routes = {
   LogIn: { path: "/login", component: LogIn },
   SignUp: { path: "/signup", component: SignUp },
   // 프로필 페이지에서 로그아웃 가능
-  Profile: { path: "/profile", component: Profile },
+  Profile: { path: "/profile/:id", component: Profile },
 
   Boards: { path: "/boards", component: Boards },
   CreateBoard: { path: "/boards/create", component: CreateBoard },
