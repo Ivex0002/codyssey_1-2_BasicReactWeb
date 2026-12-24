@@ -1,9 +1,8 @@
 import { useEffect, useState } from "react";
 import { api } from "../api/api";
 import type { BoardPage } from "../types/Board";
+import { BoardCard } from "../components/cards/BoardCard";
 
-// todo cors 때문에 로컬호스트 요청이 막힘
-// >> proxy
 export function Test() {
   const [result, setResult] = useState<BoardPage | null>(null);
 
@@ -17,9 +16,9 @@ export function Test() {
   if (!result) return;
   return (
     <div>
-      <span>{result.boards[0].title ?? "게시글 없음"}</span>
-      <span></span>
-      <span></span>
+      {result.boards.map((el) => (
+        <BoardCard key={el.id} boardWithUser={el} />
+      ))}
     </div>
   );
 }

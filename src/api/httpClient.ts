@@ -1,7 +1,6 @@
 import axios, {
   type AxiosInstance,
   type AxiosRequestConfig,
-  type AxiosResponse,
   type Method,
 } from "axios";
 
