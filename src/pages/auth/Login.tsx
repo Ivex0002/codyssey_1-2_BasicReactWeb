@@ -40,6 +40,7 @@ export function LogIn() {
   }, [from, navigate]);
 
   return (
+    // 로그인 흐름에 따라 적절한 문구 보여줘야 함
     <ManualRequestState fetchFunction={logIn}>
       {(_, _logIn) => (
         <AuthFormMenu formTargets={LoginFormTargets} req={{ 로그인: _logIn }} />

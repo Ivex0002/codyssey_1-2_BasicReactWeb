@@ -45,6 +45,8 @@ interface ManualRequestStateProps<T> {
   children: (data: T | null, trigger: () => Promise<void>) => ReactNode;
 }
 
+// todo : 로그인 성공해도 if (data === null) return <StateView type="empty" onRetry={trigger} />; 가 뜸
+// 문구 정리 필요
 export function ManualRequestState<T>({
   fetchFunction,
   children,
