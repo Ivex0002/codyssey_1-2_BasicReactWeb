@@ -8,7 +8,7 @@ interface ProfileImgProps {
 
 export function ProfileImg({ profile, size, className }: ProfileImgProps) {
   const { profile_image, nickname } = profile;
-  const baseClass = `size-${size} shrink-0 rounded-full ${className ?? ""}`;
+  const baseClass = `shrink-0 rounded-full size-${size} ${className ?? ""}`;
   if (!profile_image)
     return (
       <div

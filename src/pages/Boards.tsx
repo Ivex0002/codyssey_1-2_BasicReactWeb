@@ -3,6 +3,7 @@ import { api } from "../api/api";
 import { useSearchParams } from "react-router-dom";
 import { BoardCard } from "../components/cards/BoardCard";
 import { RequestState } from "../components/common/RequestState";
+import { PageButton } from "../components/buttons/PageButton";
 
 export function Boards() {
   // todo : pagenation
@@ -32,6 +33,11 @@ export function Boards() {
               <BoardCard key={el.id} boardWithUser={el} />
             ))}
           </div>
+          <PageButton
+            currentPage={page}
+            setPage={(page) => setSearchParams({ page: String(page) })}
+            totalPages={boards.totalPages}
+          />
         </>
       )}
     </RequestState>
