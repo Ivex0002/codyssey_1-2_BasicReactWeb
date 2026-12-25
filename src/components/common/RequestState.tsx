@@ -5,11 +5,13 @@ type RequestStatus = "loading" | "error" | "success";
 
 interface RequestStateProps<T> {
   fetchFunction: () => Promise<T>;
-  children: (data: T) => ReactNode;
+  isInitFetch?: boolean;
+  children: (data: T, retry: () => Promise<void>) => ReactNode;
 }
 
 export function RequestState<T>({
   fetchFunction,
+  isInitFetch = true,
   children,
 }: RequestStateProps<T>) {
   const [data, setData] = useState<T | null>(null);
@@ -28,8 +30,9 @@ export function RequestState<T>({
   }, [fetchFunction]);
 
   useEffect(() => {
+    if (!isInitFetch) return;
     fetch();
-  }, [fetch]);
+  }, [fetch, isInitFetch]);
 
   if (status === "loading") {
     return <StateView type="loading" />;
@@ -41,5 +44,5 @@ export function RequestState<T>({
 
   if (data === null) return <StateView type="empty" onRetry={fetch} />;
 
-  return <>{children(data)}</>;
+  return <>{children(data, fetch)}</>;
 }
