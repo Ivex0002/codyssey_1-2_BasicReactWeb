@@ -2,13 +2,20 @@ import type { Profile } from "../../types/Profile";
 
 interface ProfileImgProps {
   profile: Profile;
-  size: string;
+  size: keyof typeof SIZE_CLASS;
   className?: string;
 }
 
+const SIZE_CLASS = {
+  "10": "size-10",
+  "11": "size-11",
+  "13": "size-13",
+  "20": "size-20",
+} as const;
+
 export function ProfileImg({ profile, size, className }: ProfileImgProps) {
   const { profile_image, nickname } = profile;
-  const baseClass = `shrink-0 rounded-full size-${size} ${className ?? ""}`;
+  const baseClass = `shrink-0 rounded-full ${SIZE_CLASS[size]} ${className ?? ""}`;
   if (!profile_image)
     return (
       <div
