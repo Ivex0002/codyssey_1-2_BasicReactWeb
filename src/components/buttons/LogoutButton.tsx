@@ -1,5 +1,5 @@
 import { supabase } from "../../api/supabase";
-import { RequestState } from "../common/RequestState";
+import { ManualRequestState } from "../common/RequestState";
 
 export function LogoutButton() {
   const logout = async () => {
@@ -8,7 +8,7 @@ export function LogoutButton() {
   };
 
   return (
-    <RequestState fetchFunction={logout} isInitFetch={false}>
+    <ManualRequestState fetchFunction={logout}>
       {(_, _logout) => (
         <button
           type="button"
@@ -18,6 +18,6 @@ export function LogoutButton() {
           logout
         </button>
       )}
-    </RequestState>
+    </ManualRequestState>
   );
 }

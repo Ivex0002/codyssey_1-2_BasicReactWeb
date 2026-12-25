@@ -2,7 +2,7 @@ import { useParams } from "react-router-dom";
 import { storeUser } from "../../store/storeUser";
 import { useCallback } from "react";
 import { api } from "../../api/api";
-import { RequestState } from "../../components/common/RequestState";
+import { AutoRequestState } from "../../components/common/RequestState";
 import { ShowProfile } from "./ShowProfile";
 import { ErrAndBack } from "../../components/common/ErrAndBack";
 
@@ -23,8 +23,8 @@ export function Profile() {
   return isMe ? (
     <ShowProfile profile={myProfile} email={me?.email} />
   ) : (
-    <RequestState fetchFunction={fetchProfile}>
+    <AutoRequestState fetchFunction={fetchProfile}>
       {(profile) => <ShowProfile profile={profile} />}
-    </RequestState>
+    </AutoRequestState>
   );
 }

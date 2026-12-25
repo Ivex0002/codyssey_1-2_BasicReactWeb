@@ -3,7 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { api } from "../api/api";
 import { ArrowLeft, FileText } from "lucide-react";
 import { ProfileImg } from "../components/common/ProfileImg";
-import { RequestState } from "../components/common/RequestState";
+import { AutoRequestState } from "../components/common/RequestState";
 export function Board() {
   const { id } = useParams<{ id: string }>();
   const boardId = Number(id);
@@ -13,7 +13,7 @@ export function Board() {
     [boardId],
   );
   return (
-    <RequestState fetchFunction={fetchBoard}>
+    <AutoRequestState fetchFunction={fetchBoard}>
       {(board) => {
         const { title, user, content } = board;
         return (
@@ -79,6 +79,6 @@ export function Board() {
           </>
         );
       }}
-    </RequestState>
+    </AutoRequestState>
   );
 }

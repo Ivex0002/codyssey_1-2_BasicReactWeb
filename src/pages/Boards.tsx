@@ -2,7 +2,7 @@ import { useCallback } from "react";
 import { api } from "../api/api";
 import { useSearchParams } from "react-router-dom";
 import { BoardCard } from "../components/cards/BoardCard";
-import { RequestState } from "../components/common/RequestState";
+import { AutoRequestState } from "../components/common/RequestState";
 import { PageButton } from "../components/buttons/PageButton";
 
 export function Boards() {
@@ -19,7 +19,7 @@ export function Boards() {
   );
 
   return (
-    <RequestState fetchFunction={fetchBoards}>
+    <AutoRequestState fetchFunction={fetchBoards}>
       {(boards) => (
         <>
           <div className="mb-5 flex items-center justify-between">
@@ -40,6 +40,6 @@ export function Boards() {
           />
         </>
       )}
-    </RequestState>
+    </AutoRequestState>
   );
 }

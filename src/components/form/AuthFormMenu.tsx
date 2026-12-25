@@ -1,0 +1,102 @@
+import { storeAuth } from "../../store/storeAuth";
+
+type AuthFormName = keyof typeof authFormMenu;
+
+const authFormMenu = {
+  email: {
+    validate: (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value),
+    message: "올바른 이메일 형식이 아닙니다.",
+    type: "email",
+    placeholder: "이메일을 입력하세요.",
+  },
+  password: {
+    validate: (value: string) => value.length >= 8,
+    message: "비밀번호는 8자 이상이어야 합니다.",
+    type: "password",
+    placeholder: "비밀번호를 입력하세요.",
+  },
+  nickname: {
+    validate: (value: string) => value.length >= 2 && value.length <= 12,
+    message: "닉네임은 2글자 이상, 12글자 이하여야 합니다.",
+    type: "text",
+    placeholder: "닉네임을 입력하세요.",
+  },
+  profileUrl: {
+    validate: (value: string) => value.length >= 2,
+    message: "프로필 이미지 주소는 2글자 이상이어야 합니다.",
+    type: "text",
+    placeholder: "프로필 이미지 주소를 입력하세요.",
+  },
+} satisfies Record<
+  string,
+  {
+    validate: (value: string) => boolean;
+    message: string;
+    type: string;
+    placeholder: string;
+  }
+>;
+
+interface AuthFormMenuProps<T extends AuthFormName> {
+  formTargets: T[];
+  req: Record<string, (formData: Partial<AuthFormData>) => void>;
+}
+
+export type AuthFormData = Record<AuthFormName, string>;
+
+export function AuthFormMenu<T extends AuthFormName>({
+  formTargets,
+  req,
+}: AuthFormMenuProps<T>) {
+  const { authForm, setAuthForm } = storeAuth();
+
+  const isValid = formTargets.every((key) =>
+    authFormMenu[key].validate(authForm[key]),
+  );
+
+  const handleSubmit = (action: (formData: Record<T, string>) => void) => {
+    if (!isValid) return;
+
+    const formData = Object.fromEntries(
+      formTargets.map((key) => [key, authForm[key]]),
+    ) as Record<T, string>;
+
+    action(formData);
+  };
+
+  return (
+    <div className="flex flex-col gap-4 items-center">
+      {formTargets.map((key) => {
+        const { validate, message, type, placeholder } = authFormMenu[key];
+        const value = authForm[key];
+
+        return (
+          <div key={key} className="flex flex-col gap-1.5 w-full">
+            <input
+              type={type}
+              value={value}
+              placeholder={placeholder}
+              onChange={(e) => setAuthForm({ [key]: e.target.value })}
+              className="rounded-xl border w-full border-gray-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 dark:border-gray-700 dark:bg-gray-900 dark:text-white"
+            />
+
+            {value && !validate(value) && (
+              <p className="text-xs text-red-500">{message}</p>
+            )}
+          </div>
+        );
+      })}
+      {Object.entries(req).map(([key, action]) => (
+        <button
+          key={key}
+          type="button"
+          disabled={!isValid}
+          className="rounded-xl border w-fit cursor-pointer border-gray-200 bg-white px-5 py-3 text-sm outline-none transition hover:border-violet-500 focus:ring-2 hover:ring-violet-500/20 dark:border-gray-700 dark:bg-gray-900 dark:text-white"
+          onClick={() => handleSubmit(action)}
+        >
+          {key}
+        </button>
+      ))}
+    </div>
+  );
+}
