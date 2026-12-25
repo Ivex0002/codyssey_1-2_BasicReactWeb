@@ -8,6 +8,7 @@ import { SignUp } from "../pages/SignUp";
 import { Boards } from "../pages/Boards";
 import { UpdateBoard } from "../pages/UpdateBoard";
 import { Test } from "../pages/Test";
+import { MyProfile } from "../pages/profile/MyProfile";
 
 interface RouteConfig {
   path: string;
@@ -25,6 +26,7 @@ export const routes: Routes = {
   SignUp: { path: "/signup", component: SignUp },
   // 프로필 페이지에서 로그아웃 가능
   Profile: { path: "/profile/:id", component: Profile },
+  MyProfile: { path: "/profile/me", component: MyProfile },
 
   Boards: { path: "/boards", component: Boards },
   CreateBoard: { path: "/boards/create", component: CreateBoard },
@@ -36,7 +38,7 @@ export const routes: Routes = {
 export function getNavMenu(isLoggedIn: boolean) {
   const userMenu = isLoggedIn
     ? {
-        Profile: routes.Profile,
+        Profile: routes.MyProfile,
       }
     : {
         LogIn: routes.LogIn,
@@ -46,6 +48,7 @@ export function getNavMenu(isLoggedIn: boolean) {
     Home: routes.Home,
     Boards: routes.Boards,
     CreateBoard: routes.CreateBoard,
+    Test: routes.Test,
     ...userMenu,
   };
 }
