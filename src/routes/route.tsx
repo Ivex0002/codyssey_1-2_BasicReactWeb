@@ -1,12 +1,12 @@
 import type { ComponentType } from "react";
 import { LogIn } from "../pages/auth/Login";
-import { Board } from "../pages/Board";
-import { CreateBoard } from "../pages/CreateBoard";
+import { Board } from "../pages/board/Board";
+import { CreateBoard } from "../pages/board/CreateBoard";
 import { Profile } from "../pages/profile/Profile";
 import { Home } from "../pages/Home";
 import { SignUp } from "../pages/auth/SignUp";
-import { Boards } from "../pages/Boards";
-import { UpdateBoard } from "../pages/UpdateBoard";
+import { Boards } from "../pages/board/Boards";
+import { UpdateBoard } from "../pages/board/UpdateBoard";
 import { Test } from "../pages/Test";
 import { MyProfile } from "../pages/profile/MyProfile";
 

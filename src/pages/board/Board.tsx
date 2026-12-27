@@ -1,11 +1,14 @@
 import { useCallback } from "react";
 import { Link, useParams } from "react-router-dom";
-import { api } from "../api/api";
+import { api } from "../../api/api";
 import { ArrowLeft, FileText } from "lucide-react";
-import { ProfileImg } from "../components/common/ProfileImg";
-import { AutoRequestState } from "../components/common/RequestState";
+import { ProfileImg } from "../../components/common/ProfileImg";
+import { AutoRequestState } from "../../components/common/RequestState";
+import { storeUser } from "../../store/storeUser";
+
 export function Board() {
   const { id } = useParams<{ id: string }>();
+  const { user: me } = storeUser();
   const boardId = Number(id);
 
   const fetchBoard = useCallback(
@@ -13,7 +16,7 @@ export function Board() {
     [boardId],
   );
   return (
-    <AutoRequestState fetchFunction={fetchBoard}>
+    <AutoRequestState fetchFunction={fetchBoard} target="보드">
       {(board) => {
         const { title, user, content } = board;
         return (
@@ -67,13 +70,20 @@ export function Board() {
                 <span className="text-xs font-medium text-gray-400">
                   POST #{board.id}
                 </span>
+                <div className="flex items-center justify-between gap-8">
+                  {board.user_id === me?.id && (
+                    <Link
+                      to={`/boards/update/${board.id}`}
+                      className="pri-button"
+                    >
+                      수정
+                    </Link>
+                  )}
 
-                <Link
-                  to="/boards"
-                  className="text-sm font-semibold text-violet-600 transition-colors hover:text-violet-700 dark:text-violet-400 dark:hover:text-violet-300"
-                >
-                  목록으로
-                </Link>
+                  <Link to="/boards" className="pri-button">
+                    목록으로
+                  </Link>
+                </div>
               </footer>
             </article>
           </>

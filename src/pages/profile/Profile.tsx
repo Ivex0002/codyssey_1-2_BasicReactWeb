@@ -21,9 +21,9 @@ export function Profile() {
     [id],
   );
   return isMe ? (
-    <ShowProfile profile={myProfile} email={me?.email} />
+    <ShowProfile profile={myProfile} email={me?.email} onRetry={fetchProfile} />
   ) : (
-    <AutoRequestState fetchFunction={fetchProfile}>
+    <AutoRequestState fetchFunction={fetchProfile} target="프로필">
       {(profile) => <ShowProfile profile={profile} />}
     </AutoRequestState>
   );

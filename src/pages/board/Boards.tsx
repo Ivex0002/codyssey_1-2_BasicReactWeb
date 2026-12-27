@@ -1,9 +1,9 @@
 import { useCallback } from "react";
-import { api } from "../api/api";
+import { api } from "../../api/api";
 import { useSearchParams } from "react-router-dom";
-import { BoardCard } from "../components/cards/BoardCard";
-import { AutoRequestState } from "../components/common/RequestState";
-import { PageButton } from "../components/buttons/PageButton";
+import { BoardCard } from "../../components/cards/BoardCard";
+import { AutoRequestState } from "../../components/common/RequestState";
+import { PageButton } from "../../components/buttons/PageButton";
 
 export function Boards() {
   // todo : pagenation
@@ -19,7 +19,7 @@ export function Boards() {
   );
 
   return (
-    <AutoRequestState fetchFunction={fetchBoards}>
+    <AutoRequestState fetchFunction={fetchBoards} target="보드">
       {(boards) => (
         <>
           <div className="mb-5 flex items-center justify-between">

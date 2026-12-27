@@ -8,7 +8,7 @@ export function LogoutButton() {
   };
 
   return (
-    <ManualRequestState fetchFunction={logout}>
+    <ManualRequestState fetchFunction={logout} target="로그아웃">
       {(_, _logout) => (
         <button
           type="button"

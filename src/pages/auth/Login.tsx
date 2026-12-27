@@ -35,13 +35,11 @@ export function LogIn() {
     setUser(data.user);
     setProfile(profile);
 
-    // 로그인 완료되면 이전 화면 혹은 홈으로 리다이렉트
     navigate(from, { replace: true });
   }, [from, navigate]);
 
   return (
-    // 로그인 흐름에 따라 적절한 문구 보여줘야 함
-    <ManualRequestState fetchFunction={logIn}>
+    <ManualRequestState fetchFunction={logIn} target="로그인">
       {(_, _logIn) => (
         <AuthFormMenu formTargets={LoginFormTargets} req={{ 로그인: _logIn }} />
       )}

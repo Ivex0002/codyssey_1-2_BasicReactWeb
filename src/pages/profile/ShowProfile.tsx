@@ -7,10 +7,18 @@ import type { Profile } from "../../types/Profile";
 interface ShowProfileProps {
   profile: Profile | null;
   email?: string;
+  onRetry?: () => void;
 }
-export function ShowProfile({ profile, email }: ShowProfileProps) {
+
+export function ShowProfile({ profile, email, onRetry }: ShowProfileProps) {
   if (!profile)
-    return <StateView type="error" description="유효하지 않은 프로필입니다" />;
+    return (
+      <StateView
+        type="error"
+        description="유효하지 않은 프로필입니다"
+        onRetry={onRetry}
+      />
+    );
 
   return (
     <section className="mx-auto w-full max-w-md rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-800 dark:bg-gray-900">

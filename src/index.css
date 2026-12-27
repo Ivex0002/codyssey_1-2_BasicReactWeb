@@ -33,3 +33,7 @@
     opacity: 0;
   }
 }
+
+@utility pri-button {
+  @apply text-sm font-semibold text-violet-600 transition-colors hover:text-violet-700 dark:text-violet-400 dark:hover:text-violet-300;
+}
