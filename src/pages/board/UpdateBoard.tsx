@@ -38,7 +38,7 @@ export function UpdateBoard() {
   return (
     <BoardForm
       reqFunction={updateBoard}
-      initValue={storeBoardForm.getState().boardForm}
+      // initValue={storeBoardForm.getState().boardForm}
     />
   );
 }

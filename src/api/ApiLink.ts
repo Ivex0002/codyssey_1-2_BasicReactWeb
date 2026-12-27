@@ -1,6 +1,5 @@
 import type { EmailPassword } from "../types/AuthForm";
 import type {
-  Board,
   BoardPage,
   BoardWithUser,
   CreateBoard,

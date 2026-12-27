@@ -6,12 +6,8 @@ import { ProfileImg } from "../../components/common/ProfileImg";
 import { AutoRequestState } from "../../components/common/RequestState";
 import { storeUser } from "../../store/storeUser";
 import { storeBoardForm } from "../../store/storeBoardForm";
+import StateView from "../../components/common/StateView";
 
-// todo : 보드 생성, 업데이트, 1개 확인에서 디자인 재활용
-// 생성/업데이트는 동일하게 만들고 initValue 만 넘겨주면 될듯
-// 1개 확인은 input 대신 title, content 유지
-// 생성, 업데이트 풋터 버튼 > 확인, 취소(목록으로 랑 동일 로직, 문구만 다름)
-// 1개 확인 풋터 버튼 > 수정, 목록으로
 export function Board() {
   const { id } = useParams<{ id: string }>();
   const { user: me } = storeUser();
@@ -21,6 +17,10 @@ export function Board() {
     () => api.functions.v1.board(boardId).GET(),
     [boardId],
   );
+
+  if (!id || !Number.isInteger(boardId) || boardId <= 0) {
+    return <StateView type="error" title="유효하지 않은 보드입니다." />;
+  }
 
   return (
     <AutoRequestState fetchFunction={fetchBoard} target="보드">
@@ -45,7 +45,7 @@ export function Board() {
                   <span className="font-normal text-gray-400">#{board.id}</span>
                 </div>
 
-                <h1 className="wrap-break-words text-2xl font-bold leading-snug text-gray-900 sm:text-3xl dark:text-white">
+                <h1 className="wrap-break-word text-2xl font-bold leading-snug text-gray-900 sm:text-3xl dark:text-white">
                   {title}
                 </h1>
 
@@ -67,7 +67,7 @@ export function Board() {
 
               {/* 게시글 본문 */}
               <section className="min-h-80 px-6 py-8 sm:px-10 sm:py-10">
-                <p className="whitespace-pre-wrap wrap-break-words text-sm leading-8 text-gray-700 sm:text-base dark:text-gray-300">
+                <p className="whitespace-pre-wrap wrap-break-word text-sm leading-8 text-gray-700 sm:text-base dark:text-gray-300">
                   {content}
                 </p>
               </section>

@@ -15,5 +15,13 @@ export function CreateBoard() {
     setEmpty();
     navigate(`/boards`, { replace: true });
   }, [navigate]);
-  return <BoardForm reqFunction={createBoard} />;
+
+  // 업데이트와는 다르게 뒤로가기 등으로 컴포넌트 언마운트 될때 초기화 하지 않음
+
+  return (
+    <BoardForm
+      reqFunction={createBoard}
+      // initValue={storeBoardForm.getState().boardForm}
+    />
+  );
 }
