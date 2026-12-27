@@ -1,5 +1,11 @@
 import type { EmailPassword } from "../types/AuthForm";
-import type { Board, BoardPage, BoardWithUser } from "../types/Board";
+import type {
+  Board,
+  BoardPage,
+  BoardWithUser,
+  CreateBoard,
+  UpdateBoard,
+} from "../types/Board";
 import type { Profile } from "../types/Profile";
 import type { SupabaseLogin, SupabaseSignup } from "../types/SupabaseAuthUser";
 
@@ -12,13 +18,13 @@ export type ApiLinks = {
     v1: {
       board: {
         POST: (
-          payload: Omit<Board, "id" | "user_id">,
+          payload: CreateBoard,
         ) => { res: BoardWithUser };
         GET: (page: number) => { res: BoardPage };
         (id: number): {
           GET: () => { res: BoardWithUser };
           PATCH: (
-            payload: Partial<Pick<Board, "title" | "content">>,
+            payload: UpdateBoard,
           ) => { res: BoardWithUser };
           DELETE: () => { res: { success: boolean } };
         };

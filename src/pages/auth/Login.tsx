@@ -19,7 +19,8 @@ export function LogIn() {
 
   const from = location.state?.from?.pathname ?? "/";
   const logIn = useCallback(async () => {
-    const { email, password } = storeAuth.getState().authForm;
+    const { authForm, setEmpty } = storeAuth.getState();
+    const { email, password } = authForm;
     if (!email || !password) {
       throw new Error("이메일과 비밀번호를 입력하세요.");
     }
@@ -34,6 +35,9 @@ export function LogIn() {
     const { setUser, setProfile } = storeUser.getState();
     setUser(data.user);
     setProfile(profile);
+
+    // 로그인 완료시 스토어 초기화
+    setEmpty();
 
     navigate(from, { replace: true });
   }, [from, navigate]);

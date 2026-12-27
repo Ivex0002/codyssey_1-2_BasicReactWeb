@@ -38,7 +38,7 @@ export const routes: Routes = {
 export function getNavMenu(isLoggedIn: boolean) {
   const userMenu = isLoggedIn
     ? {
-        Profile: routes.MyProfile,
+        MyProfile: routes.MyProfile,
       }
     : {
         LogIn: routes.LogIn,

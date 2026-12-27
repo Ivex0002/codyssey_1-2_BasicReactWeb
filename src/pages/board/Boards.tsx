@@ -6,7 +6,6 @@ import { AutoRequestState } from "../../components/common/RequestState";
 import { PageButton } from "../../components/buttons/PageButton";
 
 export function Boards() {
-  // todo : pagenation
   const [searchParams, setSearchParams] = useSearchParams();
   const page = Math.max(1, Number(searchParams.get("page")) || 1);
 

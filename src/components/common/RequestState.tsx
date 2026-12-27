@@ -50,7 +50,7 @@ export function AutoRequestState<T>({
 
 interface ManualRequestStateProps<T> {
   fetchFunction: () => Promise<T>;
-  target: string;
+  target?: string;
   children: (data: T | null, trigger: () => Promise<void>) => ReactNode;
 }
 
@@ -87,7 +87,7 @@ export function ManualRequestState<T>({
       <StateView
         type="error"
         title={target && `${target} 요청에 실패했습니다`}
-        onRetry={fetchFunction}
+        onRetry={trigger}
       />
     );
 

@@ -15,3 +15,6 @@ export interface BoardPage {
   boards: BoardWithUser[];
   totalPages: number;
 }
+
+export type CreateBoard = Omit<Board, "id" | "user_id">;
+export type UpdateBoard = Partial<CreateBoard>;

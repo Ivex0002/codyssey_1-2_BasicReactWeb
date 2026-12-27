@@ -5,7 +5,13 @@ import { ArrowLeft, FileText } from "lucide-react";
 import { ProfileImg } from "../../components/common/ProfileImg";
 import { AutoRequestState } from "../../components/common/RequestState";
 import { storeUser } from "../../store/storeUser";
+import { storeBoardForm } from "../../store/storeBoardForm";
 
+// todo : 보드 생성, 업데이트, 1개 확인에서 디자인 재활용
+// 생성/업데이트는 동일하게 만들고 initValue 만 넘겨주면 될듯
+// 1개 확인은 input 대신 title, content 유지
+// 생성, 업데이트 풋터 버튼 > 확인, 취소(목록으로 랑 동일 로직, 문구만 다름)
+// 1개 확인 풋터 버튼 > 수정, 목록으로
 export function Board() {
   const { id } = useParams<{ id: string }>();
   const { user: me } = storeUser();
@@ -15,6 +21,7 @@ export function Board() {
     () => api.functions.v1.board(boardId).GET(),
     [boardId],
   );
+
   return (
     <AutoRequestState fetchFunction={fetchBoard} target="보드">
       {(board) => {
@@ -75,6 +82,10 @@ export function Board() {
                     <Link
                       to={`/boards/update/${board.id}`}
                       className="pri-button"
+                      onClick={() => {
+                        const { setBoardForm } = storeBoardForm.getState();
+                        setBoardForm({ title, content });
+                      }}
                     >
                       수정
                     </Link>
