@@ -1,3 +1,4 @@
+import { useNavigate } from "react-router-dom";
 import { storeAuth } from "../../store/storeAuth";
 import type { FormMenu } from "../../types/FormMenu";
 
@@ -42,6 +43,7 @@ export function AuthFormMenu<T extends AuthFormName>({
   req,
 }: AuthFormMenuProps<T>) {
   const { authForm, setAuthForm } = storeAuth();
+  const nav = useNavigate();
 
   const isValid = formTargets.every((key) =>
     authFormMenu[key].validate(authForm[key]),
@@ -79,17 +81,25 @@ export function AuthFormMenu<T extends AuthFormName>({
           </div>
         );
       })}
-      {Object.entries(req).map(([key, action]) => (
+      <div className="flex flex-row items-center gap-8">
+        {Object.entries(req).map(([key, action]) => (
+          <button
+            key={key}
+            type="button"
+            disabled={!isValid}
+            className="auth-button"
+            onClick={() => handleSubmit(action)}
+          >
+            {key}
+          </button>
+        ))}
         <button
-          key={key}
-          type="button"
-          disabled={!isValid}
-          className="rounded-xl border w-fit cursor-pointer border-gray-200 bg-white px-5 py-3 text-sm outline-none transition hover:border-violet-500 focus:ring-2 hover:ring-violet-500/20 dark:border-gray-700 dark:bg-gray-900 dark:text-white"
-          onClick={() => handleSubmit(action)}
+          className="auth-button hover:border-red-600"
+          onClick={() => nav(-1)}
         >
-          {key}
+          뒤로가기
         </button>
-      ))}
+      </div>
     </div>
   );
 }
