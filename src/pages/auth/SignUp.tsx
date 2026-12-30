@@ -1,9 +1,11 @@
-import { useCallback } from "react";
+import { useCallback, useEffect } from "react";
 import {
   AuthFormMenu,
   type AuthFormData,
 } from "../../components/form/AuthFormMenu";
 import { ManualRequestState } from "../../components/common/RequestState";
+import { storeUser } from "../../store/storeUser";
+import { useNavigate } from "react-router-dom";
 
 type SignUpArgs = Pick<
   AuthFormData,
@@ -17,7 +19,21 @@ const signUpFormTargets: (keyof SignUpArgs)[] = [
 ];
 
 export function SignUp() {
-  const signUp = useCallback(async () => {}, []);
+  const navigate = useNavigate();
+  // 로그인 한 상태에서 url 접근 방어
+  const { user } = storeUser();
+
+  const signUp = useCallback(async () => {
+    // 회원가입용 스토어 따로 제작 후 만들기
+    // const {} = storeAuth
+  }, []);
+
+  useEffect(() => {
+    if (user) {
+      navigate(`/profile/${user.id}`, { replace: true });
+    }
+  }, [user, navigate]);
+
   return (
     <ManualRequestState fetchFunction={signUp} target="회원가입">
       {(_, _signUp) => (

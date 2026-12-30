@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { storeAuth } from "../../store/storeAuth";
 import type { FormMenu } from "../../types/FormMenu";
 
@@ -34,6 +34,7 @@ const authFormMenu = {
 interface AuthFormMenuProps<T extends AuthFormName> {
   formTargets: T[];
   req: Record<string, (formData: Partial<AuthFormData>) => void>;
+  linkTo?: Record<string, string>;
 }
 
 export type AuthFormData = Record<AuthFormName, string>;
@@ -41,6 +42,7 @@ export type AuthFormData = Record<AuthFormName, string>;
 export function AuthFormMenu<T extends AuthFormName>({
   formTargets,
   req,
+  linkTo,
 }: AuthFormMenuProps<T>) {
   const { authForm, setAuthForm } = storeAuth();
   const nav = useNavigate();
@@ -93,6 +95,12 @@ export function AuthFormMenu<T extends AuthFormName>({
             {key}
           </button>
         ))}
+        {linkTo &&
+          Object.entries(linkTo).map(([key, value]) => (
+            <Link key={key} className="auth-button" to={value}>
+              {key}
+            </Link>
+          ))}
         <button
           className="auth-button hover:border-red-600"
           onClick={() => nav(-1)}

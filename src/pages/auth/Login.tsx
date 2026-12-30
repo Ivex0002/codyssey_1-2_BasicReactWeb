@@ -1,4 +1,4 @@
-import { useCallback } from "react";
+import { useCallback, useEffect } from "react";
 import { supabase } from "../../api/supabase";
 import { ManualRequestState } from "../../components/common/RequestState";
 import {
@@ -16,6 +16,8 @@ const LoginFormTargets: (keyof LoginArgs)[] = ["email", "password"];
 export function LogIn() {
   const navigate = useNavigate();
   const location = useLocation();
+  // 로그인 한 상태에서 url 접근 방어
+  const { user } = storeUser();
 
   const from = location.state?.from?.pathname ?? "/";
   const logIn = useCallback(async () => {
@@ -42,10 +44,20 @@ export function LogIn() {
     navigate(from, { replace: true });
   }, [from, navigate]);
 
+  useEffect(() => {
+    if (user) {
+      navigate(`/profile/${user.id}`, { replace: true });
+    }
+  }, [user, navigate]);
+
   return (
     <ManualRequestState fetchFunction={logIn} target="로그인">
       {(_, _logIn) => (
-        <AuthFormMenu formTargets={LoginFormTargets} req={{ 로그인: _logIn }} />
+        <AuthFormMenu
+          formTargets={LoginFormTargets}
+          req={{ 로그인: _logIn }}
+          linkTo={{ 회원가입: "/signup" }}
+        />
       )}
     </ManualRequestState>
   );
