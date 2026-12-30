@@ -10,7 +10,7 @@ export function MainLayout() {
       <Background />
 
       <SmoothScroll className="relative h-full scrollbar-transparent">
-        <div className="mx-auto flex w-full flex-col px-4 pb-4 sm:px-6 md:px-8 lg:px-12 xl:max-w-7xl 2xl:max-w-[1600px]">
+        <div className="mx-auto flex w-full flex-col px-4 pb-4 sm:px-6 md:px-8 lg:px-12 xl:max-w-7xl 2xl:max-w-[1600px] min-w-75">
           <Header />
           <RoundBox>
             <Outlet />
