@@ -14,6 +14,7 @@ const EMPTY_VALUE: AuthFormData = {
     profileUrl: "",
 };
 
+// login은 일반, signup은 persist
 export const storeAuth = create<StoreAuth>((set) => ({
     authForm: EMPTY_VALUE,
     setAuthForm: (value) =>
