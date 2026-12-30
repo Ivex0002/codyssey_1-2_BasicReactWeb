@@ -4,7 +4,7 @@ import { storeUser } from "../store/storeUser";
 import { api } from "../api/api";
 
 export function Init() {
-  const { setUser, setProfile } = storeUser();
+  const { setUser, setProfile, setInitialized } = storeUser();
 
   const getProfile = async (user_id: string) => {
     try {
@@ -17,11 +17,22 @@ export function Init() {
   };
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => {
-      const user = data.session?.user ?? null;
-      setUser(user);
-      user ? getProfile(user.id) : setProfile(null);
-    });
+    (async () => {
+      try {
+        const { data } = await supabase.auth.getSession();
+        const user = data.session?.user ?? null;
+
+        setUser(user);
+
+        if (user) {
+          await getProfile(user.id);
+        } else {
+          setProfile(null);
+        }
+      } finally {
+        setInitialized();
+      }
+    })();
 
     const {
       data: { subscription },

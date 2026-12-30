@@ -1,5 +1,5 @@
 import { useCallback } from "react";
-import { BoardForm } from "./BoardForm";
+import { BoardForm } from "../../components/form/BoardForm";
 import { useNavigate, useParams } from "react-router-dom";
 import { api } from "../../api/api";
 import StateView from "../../components/common/StateView";

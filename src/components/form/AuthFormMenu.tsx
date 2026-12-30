@@ -1,4 +1,5 @@
 import { storeAuth } from "../../store/storeAuth";
+import type { FormMenu } from "../../types/FormMenu";
 
 type AuthFormName = keyof typeof authFormMenu;
 
@@ -27,15 +28,7 @@ const authFormMenu = {
     type: "text",
     placeholder: "프로필 이미지 주소를 입력하세요.",
   },
-} satisfies Record<
-  string,
-  {
-    validate: (value: string) => boolean;
-    message: string;
-    type: string;
-    placeholder: string;
-  }
->;
+} satisfies FormMenu;
 
 interface AuthFormMenuProps<T extends AuthFormName> {
   formTargets: T[];

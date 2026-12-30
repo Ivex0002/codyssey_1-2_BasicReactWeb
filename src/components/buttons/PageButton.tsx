@@ -19,7 +19,7 @@ export function PageButton({
   return (
     <nav
       aria-label="페이지 탐색"
-      className="mt-8 flex items-center justify-center gap-2"
+      className="flex items-center justify-center gap-2"
     >
       <button
         type="button"
