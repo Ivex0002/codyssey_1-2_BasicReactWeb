@@ -1,4 +1,5 @@
 import { create } from "zustand";
+import { persist } from "zustand/middleware";
 import type { CreateBoard } from "../types/Board";
 
 export interface storeBoardForm {
@@ -7,30 +8,33 @@ export interface storeBoardForm {
     setEmpty: () => void;
 }
 
-const EMPTY_VALUE: CreateBoard = {
+export const EMPTY_BOARD: CreateBoard = {
     content: "",
     title: "",
 };
 
-export const storeCreateBoardForm = create<storeBoardForm>((set) => ({
-    boardForm: EMPTY_VALUE,
-    setBoardForm: (value) =>
-        set((state) => ({
-            boardForm: {
-                ...state.boardForm,
-                ...value,
+function makeStoreBoardForm(name: string) {
+    return create<storeBoardForm>()(
+        persist(
+            (set) => ({
+                boardForm: EMPTY_BOARD,
+                setBoardForm: (value) =>
+                    set((state) => ({
+                        boardForm: {
+                            ...state.boardForm,
+                            ...value,
+                        },
+                    })),
+                setEmpty: () => set({ boardForm: EMPTY_BOARD }),
+            }),
+            {
+                name,
+                partialize: (state) => ({ boardForm: state.boardForm }),
             },
-        })),
-    setEmpty: () => set({ boardForm: EMPTY_VALUE }),
-}));
-export const storeUpdateBoardForm = create<storeBoardForm>((set) => ({
-    boardForm: EMPTY_VALUE,
-    setBoardForm: (value) =>
-        set((state) => ({
-            boardForm: {
-                ...state.boardForm,
-                ...value,
-            },
-        })),
-    setEmpty: () => set({ boardForm: EMPTY_VALUE }),
-}));
+        ),
+    );
+}
+
+export const storeCreateBoardForm = makeStoreBoardForm("storeCreateBoardForm");
+
+export const storeUpdateBoardForm = makeStoreBoardForm("storeUpdateBoardForm");

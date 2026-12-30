@@ -1,10 +1,10 @@
-import { useCallback } from "react";
+import { useCallback, useEffect } from "react";
 import { BoardForm } from "../../components/form/BoardForm";
 import { useNavigate, useParams } from "react-router-dom";
 import { api } from "../../api/api";
 import StateView from "../../components/common/StateView";
 import type { UpdateBoard } from "../../types/Board";
-import { storeUpdateBoardForm } from "../../store/storeBoardForm";
+import { EMPTY_BOARD, storeUpdateBoardForm } from "../../store/storeBoardForm";
 
 export function UpdateBoard() {
   const navigate = useNavigate();
@@ -21,6 +21,18 @@ export function UpdateBoard() {
   //   };
   // }, []);
 
+  // http://localhost:5173/codyssey_1-2_BasicReactWeb/boards/{boardId} 등 url로 직접 접근시 대응
+  const fetchBoard = useCallback(async () => {
+    const board = await api.functions.v1.board(boardId).GET();
+
+    storeUpdateBoardForm.getState().setBoardForm({
+      title: board.title,
+      content: board.content,
+    });
+
+    return board;
+  }, [boardId]);
+
   const updateBoard = useCallback(async () => {
     if (!id) return;
     // 요청 보낼때만 인스턴스 가져오기
@@ -31,10 +43,19 @@ export function UpdateBoard() {
     navigate(`/boards/${boardId}`, { replace: true });
   }, [boardId, navigate]);
 
+  useEffect(() => {
+    const { boardForm } = storeUpdateBoardForm.getState();
+    if (
+      boardForm.title === EMPTY_BOARD.title &&
+      boardForm.content === EMPTY_BOARD.content
+    ) {
+      fetchBoard();
+    }
+  }, [fetchBoard]);
+
   if (!id || !Number.isInteger(boardId) || boardId <= 0) {
     return <StateView type="error" title="유효하지 않은 보드입니다." />;
   }
-
   return (
     <BoardForm
       reqFunction={updateBoard}
