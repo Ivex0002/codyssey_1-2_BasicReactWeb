@@ -8,6 +8,11 @@ ENV DENO_DIR=/opt/deno-cache
 # board 기준으로 deno 의존성 다운로드 및 이미지 내부 캐싱
 COPY supabase/functions/board/deno.json /tmp/deno/deno.json
 COPY supabase/functions/board/index.ts /tmp/deno/index.ts
+COPY supabase/functions/_shared/ /tmp/_shared/
+
+# type, url copy
+COPY src/types/ /src/types/
+COPY src/api/MY_URLS.ts /src/api/MY_URLS.ts
 
 RUN deno cache \
     --config /tmp/deno/deno.json \

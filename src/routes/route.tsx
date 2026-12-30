@@ -38,6 +38,7 @@ export const routes: Routes = {
 export function getNavMenu(isLoggedIn: boolean) {
   const userMenu = isLoggedIn
     ? {
+        CreateBoard: routes.CreateBoard,
         MyProfile: routes.MyProfile,
       }
     : {
@@ -47,7 +48,6 @@ export function getNavMenu(isLoggedIn: boolean) {
   return {
     Home: routes.Home,
     Boards: routes.Boards,
-    CreateBoard: routes.CreateBoard,
     Test: routes.Test,
     ...userMenu,
   };
