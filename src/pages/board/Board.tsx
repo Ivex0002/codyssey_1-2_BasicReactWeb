@@ -5,7 +5,7 @@ import { ArrowLeft, FileText } from "lucide-react";
 import { ProfileImg } from "../../components/common/ProfileImg";
 import { AutoRequestState } from "../../components/common/RequestState";
 import { storeUser } from "../../store/storeUser";
-import { storeBoardForm } from "../../store/storeBoardForm";
+import { storeUpdateBoardForm } from "../../store/storeBoardForm";
 import StateView from "../../components/common/StateView";
 
 export function Board() {
@@ -83,7 +83,8 @@ export function Board() {
                       to={`/boards/update/${board.id}`}
                       className="pri-button"
                       onClick={() => {
-                        const { setBoardForm } = storeBoardForm.getState();
+                        const { setBoardForm } =
+                          storeUpdateBoardForm.getState();
                         setBoardForm({ title, content });
                       }}
                     >

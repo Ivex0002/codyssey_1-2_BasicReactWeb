@@ -5,16 +5,19 @@ import type { CreateBoard } from "../../types/Board";
 import { ArrowLeft, FileText } from "lucide-react";
 import { ErrAndBack } from "../../components/common/ErrAndBack";
 import { ProfileImg } from "../../components/common/ProfileImg";
-import { storeBoardForm } from "../../store/storeBoardForm";
+import type { UseBoundStore, StoreApi } from "zustand";
+import type { storeBoardForm } from "../../store/storeBoardForm";
 
 interface BoardFormProps<T> {
   //   initValue: CreateBoard;
   reqFunction: () => Promise<T>;
+  // update/create 구분
+  targetStore: UseBoundStore<StoreApi<storeBoardForm>>;
 }
 
-export function BoardForm<T>({ reqFunction }: BoardFormProps<T>) {
+export function BoardForm<T>({ reqFunction, targetStore }: BoardFormProps<T>) {
   const { user, profile } = storeUser();
-  const { boardForm, setBoardForm } = storeBoardForm();
+  const { boardForm, setBoardForm } = targetStore();
 
   function setForm(key: keyof CreateBoard, value: string) {
     setBoardForm({ [key]: value });
