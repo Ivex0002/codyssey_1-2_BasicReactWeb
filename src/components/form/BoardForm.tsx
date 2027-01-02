@@ -3,7 +3,7 @@ import { ManualRequestState } from "../common/RequestState";
 import { storeUser } from "../../store/storeUser";
 import type { CreateBoard } from "../../types/Board";
 import { ArrowLeft, FileText } from "lucide-react";
-import { ErrAndBack } from "../common/ErrAndBack";
+import { TimeoutBack } from "../common/TimeoutBack";
 import { ProfileImg } from "../common/ProfileImg";
 import type { UseBoundStore, StoreApi } from "zustand";
 import type { StoreBoardForm } from "../../store/storeBoardForm";
@@ -52,7 +52,7 @@ export function BoardForm<T>({ reqFunction, targetStore }: BoardFormProps<T>) {
   // 로그인 안됐는데 생성/업데이트 시도할경우 에러
   if (!user || !profile)
     return (
-      <ErrAndBack description="잘못된 접근입니다. 로그인 후 이용해주세요. " />
+      <TimeoutBack description="잘못된 접근입니다. 로그인 후 이용해주세요. " />
     );
 
   function handleSubmit(_reqFunction: () => Promise<void>) {

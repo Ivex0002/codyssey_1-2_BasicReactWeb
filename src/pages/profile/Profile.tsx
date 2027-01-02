@@ -4,7 +4,7 @@ import { useCallback } from "react";
 import { api } from "../../api/api";
 import { AutoRequestState } from "../../components/common/RequestState";
 import { ShowProfile } from "./ShowProfile";
-import { ErrAndBack } from "../../components/common/ErrAndBack";
+import { TimeoutBack } from "../../components/common/TimeoutBack";
 import StateView from "../../components/common/StateView";
 
 export function Profile() {
@@ -12,7 +12,7 @@ export function Profile() {
   const { user: me, profile: myProfile, isInitialized } = storeUser();
 
   if (!id) {
-    return <ErrAndBack description="잘못된 프로필 주소입니다." />;
+    return <TimeoutBack description="잘못된 프로필 주소입니다." />;
   }
 
   const isMe = id === me?.id;

@@ -1,6 +1,6 @@
 import { LoaderCircle, AlertCircle, FolderOpen } from "lucide-react";
 
-type StateViewProps = {
+export type StateViewProps = {
   type: "loading" | "error" | "empty";
   title?: string;
   description?: string;

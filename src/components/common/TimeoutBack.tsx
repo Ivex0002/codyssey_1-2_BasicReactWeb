@@ -1,12 +1,17 @@
 import { useNavigate } from "react-router-dom";
-import StateView from "./StateView";
+import StateView, { type StateViewProps } from "./StateView";
 import { useEffect, useState } from "react";
 
-interface ErrAndBackProps {
+interface TimeoutBackProps {
+  type?: StateViewProps["type"];
   description: string;
   time?: number;
 }
-export function ErrAndBack({ description, time = 5 }: ErrAndBackProps) {
+export function TimeoutBack({
+  type = "error",
+  description,
+  time = 5,
+}: TimeoutBackProps) {
   const navigate = useNavigate();
   const [t, setT] = useState(time);
 
@@ -26,7 +31,7 @@ export function ErrAndBack({ description, time = 5 }: ErrAndBackProps) {
 
   return (
     <StateView
-      type="error"
+      type={type}
       description={`${description}${t}초 후 이전 페이지로 이동합니다`}
     />
   );

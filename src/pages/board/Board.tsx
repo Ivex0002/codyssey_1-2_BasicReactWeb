@@ -1,4 +1,4 @@
-import { useCallback } from "react";
+import { useCallback, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { api } from "../../api/api";
 import { ArrowLeft, FileText } from "lucide-react";
@@ -7,25 +7,40 @@ import { AutoRequestState } from "../../components/common/RequestState";
 import { storeUser } from "../../store/storeUser";
 import { storeUpdateBoardForm } from "../../store/storeBoardForm";
 import StateView from "../../components/common/StateView";
+import { TimeoutBack } from "../../components/common/TimeoutBack";
 
 export function Board() {
   const { id } = useParams<{ id: string }>();
   const { user: me } = storeUser();
   const boardId = Number(id);
+  const [message, setMessage] = useState<string | null>(null);
 
   const fetchBoard = useCallback(
     () => api.functions.v1.board(boardId).GET(),
     [boardId],
   );
 
+  const delBoard = useCallback(async () => {
+    if (!window.confirm("정말 이 게시글을 삭제하시겠습니까?")) return;
+
+    const data = await api.functions.v1.board(boardId).DELETE();
+    if (data.success) {
+      setMessage("게시글이 삭제되었습니다. ");
+    }
+  }, [boardId]);
+
   if (!id || !Number.isInteger(boardId) || boardId <= 0) {
     return <StateView type="error" title="유효하지 않은 보드입니다." />;
   }
+
+  if (message)
+    return <TimeoutBack type="empty" description={message} time={3} />;
 
   return (
     <AutoRequestState fetchFunction={fetchBoard} target="보드">
       {(board) => {
         const { title, user, content } = board;
+        const isMe = board.user_id === me?.id;
         return (
           <>
             <Link
@@ -78,7 +93,7 @@ export function Board() {
                   POST #{board.id}
                 </span>
                 <div className="flex items-center justify-between gap-8">
-                  {board.user_id === me?.id && (
+                  {isMe && (
                     <Link
                       to={`/boards/update/${board.id}`}
                       className="pri-button"
@@ -95,6 +110,11 @@ export function Board() {
                   <Link to="/boards" className="pri-button">
                     목록으로
                   </Link>
+                  {isMe && (
+                    <button className="pri-button" onClick={delBoard}>
+                      삭제
+                    </button>
+                  )}
                 </div>
               </footer>
             </article>
