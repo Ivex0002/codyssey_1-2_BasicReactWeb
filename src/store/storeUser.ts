@@ -9,7 +9,7 @@ interface StoreUser {
 
   setUser: (user: User | null) => void;
   setProfile: (profile: Profile | null) => void;
-  setInitialized: () => void;
+  setInitialized: (value: boolean) => void;
 }
 
 export const storeUser = create<StoreUser>((set) => ({
@@ -19,5 +19,5 @@ export const storeUser = create<StoreUser>((set) => ({
 
   setUser: (user) => set({ user }),
   setProfile: (profile) => set({ profile }),
-  setInitialized: () => set({ isInitialized: true }),
+  setInitialized: (value) => set({ isInitialized: value }),
 }));

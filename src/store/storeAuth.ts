@@ -2,7 +2,7 @@ import { create } from "zustand";
 import type { AuthFormData } from "../components/form/AuthFormMenu";
 import { persist } from "zustand/middleware";
 
-interface StoreAuth {
+export interface StoreAuth {
     authForm: AuthFormData;
     setAuthForm: (value: Partial<AuthFormData>) => void;
     setEmpty: () => void;

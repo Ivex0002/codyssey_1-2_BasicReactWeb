@@ -6,7 +6,7 @@ import { ArrowLeft, FileText } from "lucide-react";
 import { ErrAndBack } from "../common/ErrAndBack";
 import { ProfileImg } from "../common/ProfileImg";
 import type { UseBoundStore, StoreApi } from "zustand";
-import type { storeBoardForm } from "../../store/storeBoardForm";
+import type { StoreBoardForm } from "../../store/storeBoardForm";
 import type { FormMenu } from "../../types/FormMenu";
 import { useState } from "react";
 import StateView from "../common/StateView";
@@ -30,7 +30,7 @@ interface BoardFormProps<T> {
   //   initValue: CreateBoard;
   reqFunction: () => Promise<T>;
   // update/create 구분
-  targetStore: UseBoundStore<StoreApi<storeBoardForm>>;
+  targetStore: UseBoundStore<StoreApi<StoreBoardForm>>;
 }
 
 export function BoardForm<T>({ reqFunction, targetStore }: BoardFormProps<T>) {

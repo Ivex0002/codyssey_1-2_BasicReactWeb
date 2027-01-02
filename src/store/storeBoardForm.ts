@@ -2,7 +2,7 @@ import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import type { CreateBoard } from "../types/Board";
 
-export interface storeBoardForm {
+export interface StoreBoardForm {
     boardForm: CreateBoard;
     setBoardForm: (value: Partial<CreateBoard>) => void;
     setEmpty: () => void;
@@ -14,7 +14,7 @@ export const EMPTY_BOARD: CreateBoard = {
 };
 
 function makeStoreBoardForm(name: string) {
-    return create<storeBoardForm>()(
+    return create<StoreBoardForm>()(
         persist(
             (set) => ({
                 boardForm: EMPTY_BOARD,

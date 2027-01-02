@@ -24,7 +24,7 @@ export function AutoRequestState<T>({
       setData(result);
       setStatus("success");
     } catch (err) {
-      console.error(err);
+      // console.error(err);
       setStatus("error");
     }
   }, [fetchFunction]);

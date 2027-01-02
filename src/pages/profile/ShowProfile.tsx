@@ -15,7 +15,7 @@ export function ShowProfile({ profile, email, onRetry }: ShowProfileProps) {
     return (
       <StateView
         type="error"
-        description="유효하지 않은 프로필입니다"
+        title="유효하지 않은 프로필입니다"
         onRetry={onRetry}
       />
     );

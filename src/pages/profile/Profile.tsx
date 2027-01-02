@@ -5,10 +5,11 @@ import { api } from "../../api/api";
 import { AutoRequestState } from "../../components/common/RequestState";
 import { ShowProfile } from "./ShowProfile";
 import { ErrAndBack } from "../../components/common/ErrAndBack";
+import StateView from "../../components/common/StateView";
 
 export function Profile() {
   const { id } = useParams<{ id: string }>();
-  const { user: me, profile: myProfile } = storeUser();
+  const { user: me, profile: myProfile, isInitialized } = storeUser();
 
   if (!id) {
     return <ErrAndBack description="잘못된 프로필 주소입니다." />;
@@ -20,6 +21,9 @@ export function Profile() {
     () => api.functions.v1.profile(id).GET(),
     [id],
   );
+
+  if (!isInitialized) return <StateView type="loading" />;
+
   return isMe ? (
     <ShowProfile profile={myProfile} email={me?.email} onRetry={fetchProfile} />
   ) : (

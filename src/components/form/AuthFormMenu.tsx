@@ -1,6 +1,7 @@
 import { Link, useNavigate } from "react-router-dom";
-import { storeAuth } from "../../store/storeAuth";
+import type { StoreAuth } from "../../store/storeAuth";
 import type { FormMenu } from "../../types/FormMenu";
+import type { StoreApi, UseBoundStore } from "zustand";
 
 type AuthFormName = keyof typeof authFormMenu;
 
@@ -35,6 +36,7 @@ interface AuthFormMenuProps<T extends AuthFormName> {
   formTargets: T[];
   req: Record<string, (formData: Partial<AuthFormData>) => void>;
   linkTo?: Record<string, string>;
+  targetStore: UseBoundStore<StoreApi<StoreAuth>>;
 }
 
 export type AuthFormData = Record<AuthFormName, string>;
@@ -43,8 +45,9 @@ export function AuthFormMenu<T extends AuthFormName>({
   formTargets,
   req,
   linkTo,
+  targetStore,
 }: AuthFormMenuProps<T>) {
-  const { authForm, setAuthForm } = storeAuth();
+  const { authForm, setAuthForm } = targetStore();
   const nav = useNavigate();
 
   const isValid = formTargets.every((key) =>

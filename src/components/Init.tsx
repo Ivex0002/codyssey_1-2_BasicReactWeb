@@ -30,7 +30,7 @@ export function Init() {
           setProfile(null);
         }
       } finally {
-        setInitialized();
+        setInitialized(true);
       }
     })();
 
