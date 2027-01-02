@@ -6,7 +6,7 @@ import { MY_URLS } from "./src/api/MY_URLS.ts";
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), tailwindcss()],
-  base: "/codyssey_1-2_BasicReactWeb/",
+  // base: "/codyssey_1-2_BasicReactWeb/",
   server: {
     host: "0.0.0.0",
     watch: {

@@ -7,7 +7,9 @@ export function App() {
   return (
     <>
       <Init />
-      <BrowserRouter basename="/codyssey_1-2_BasicReactWeb">
+      <BrowserRouter
+      // basename="/codyssey_1-2_BasicReactWeb"
+      >
         <Routes>
           <Route element={<MainLayout />}>
             {Object.entries(routes).map(
