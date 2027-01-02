@@ -3,6 +3,7 @@ import type { StoreAuth } from "../../store/storeAuth";
 import type { FormMenu } from "../../types/FormMenu";
 import type { StoreApi, UseBoundStore } from "zustand";
 import { useState } from "react";
+import { PageNameHeader } from "../common/pageNameHeader";
 
 type AuthFormName = keyof typeof authFormMenu;
 
@@ -38,6 +39,7 @@ interface AuthFormMenuProps<T extends AuthFormName> {
   req: Record<string, (formData: Partial<AuthFormData>) => void>;
   linkTo?: Record<string, string>;
   targetStore: UseBoundStore<StoreApi<StoreAuth>>;
+  name: string;
 }
 
 export type AuthFormData = Record<AuthFormName, string>;
@@ -47,8 +49,9 @@ export function AuthFormMenu<T extends AuthFormName>({
   req,
   linkTo,
   targetStore,
+  name,
 }: AuthFormMenuProps<T>) {
-  const { authForm, setAuthForm } = targetStore();
+  const { authForm, setAuthForm, setEmpty } = targetStore();
   const [isSubmitted, setIsSubmitted] = useState(false);
   const nav = useNavigate();
 
@@ -56,7 +59,7 @@ export function AuthFormMenu<T extends AuthFormName>({
     authFormMenu[key].validate(authForm[key]),
   );
 
-  const handleSubmit = (action: (formData: Record<T, string>) => void) => {
+  function handleSubmit(action: (formData: Record<T, string>) => void) {
     // console.log("handleSubmit");
     setIsSubmitted(true);
 
@@ -67,58 +70,66 @@ export function AuthFormMenu<T extends AuthFormName>({
     ) as Record<T, string>;
 
     action(formData);
-  };
+  }
+
+  function handleBack() {
+    setEmpty();
+    nav(-1);
+  }
 
   return (
-    <div className="flex flex-col gap-4 items-center">
-      {formTargets.map((key) => {
-        const { validate, message, type, placeholder } = authFormMenu[key];
-        const value = authForm[key];
+    <>
+      <PageNameHeader name={name} />
+      <div className="flex flex-col gap-4 items-center">
+        {formTargets.map((key) => {
+          const { validate, message, type, placeholder } = authFormMenu[key];
+          const value = authForm[key];
 
-        return (
-          <div key={key} className="flex flex-col gap-1.5 w-full">
-            <input
-              type={type}
-              value={value}
-              placeholder={placeholder}
-              onChange={(e) => setAuthForm({ [key]: e.target.value })}
-              className="rounded-xl border w-full border-gray-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 dark:border-gray-700 dark:bg-gray-900 dark:text-white"
-            />
+          return (
+            <div key={key} className="flex flex-col gap-1.5 w-full">
+              <input
+                type={type}
+                value={value}
+                placeholder={placeholder}
+                onChange={(e) => setAuthForm({ [key]: e.target.value })}
+                className="rounded-xl border w-full border-gray-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 dark:border-gray-700 dark:bg-gray-900 dark:text-white"
+              />
 
-            {value && !validate(value) && (
-              <p className="text-xs text-red-500">{message}</p>
-            )}
-            {isSubmitted && value === "" && (
-              <p className="text-xs text-red-500">{message}</p>
-            )}
-          </div>
-        );
-      })}
-      <div className="flex flex-row items-center gap-8">
-        {Object.entries(req).map(([key, action]) => (
-          <button
-            key={key}
-            type="button"
-            // disabled={!isValid}
-            className="auth-button"
-            onClick={() => handleSubmit(action)}
-          >
-            {key}
-          </button>
-        ))}
-        {linkTo &&
-          Object.entries(linkTo).map(([key, value]) => (
-            <Link key={key} className="auth-button" to={value}>
+              {value && !validate(value) && (
+                <p className="text-xs text-red-500">{message}</p>
+              )}
+              {isSubmitted && value === "" && (
+                <p className="text-xs text-red-500">{message}</p>
+              )}
+            </div>
+          );
+        })}
+        <div className="flex flex-row items-center gap-8">
+          {Object.entries(req).map(([key, action]) => (
+            <button
+              key={key}
+              type="button"
+              // disabled={!isValid}
+              className="auth-button"
+              onClick={() => handleSubmit(action)}
+            >
               {key}
-            </Link>
+            </button>
           ))}
-        <button
-          className="auth-button hover:border-red-600"
-          onClick={() => nav(-1)}
-        >
-          뒤로가기
-        </button>
+          {linkTo &&
+            Object.entries(linkTo).map(([key, value]) => (
+              <Link key={key} className="auth-button" to={value}>
+                {key}
+              </Link>
+            ))}
+          <button
+            className="auth-button hover:border-red-600"
+            onClick={() => handleBack()}
+          >
+            뒤로가기
+          </button>
+        </div>
       </div>
-    </div>
+    </>
   );
 }

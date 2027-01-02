@@ -85,6 +85,7 @@ export function SignUp() {
           formTargets={signUpFormTargets}
           req={{ 회원가입: _signUp }}
           targetStore={storeSignUp}
+          name="SignUp"
         />
       )}
     </ManualRequestState>

@@ -64,6 +64,7 @@ export function LogIn() {
           req={{ 로그인: _logIn }}
           linkTo={{ 회원가입: "/signup" }}
           targetStore={storeAuth}
+          name="LogIn"
         />
       )}
     </ManualRequestState>
