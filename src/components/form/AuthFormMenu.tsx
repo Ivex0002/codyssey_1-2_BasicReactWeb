@@ -104,7 +104,7 @@ export function AuthFormMenu<T extends AuthFormName>({
             </div>
           );
         })}
-        <div className="flex flex-row items-center gap-8">
+        <div className="flex flex-col items-center gap-4 sm:flex-row sm:gap-8">
           {Object.entries(req).map(([key, action]) => (
             <button
               key={key}
