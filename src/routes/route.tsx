@@ -18,9 +18,8 @@ interface RouteConfig {
 type Routes = Record<string, RouteConfig>;
 
 export const routes: Routes = {
-  Home: { path: "/", component: Home },
-
   Test: { path: "/test", component: Test },
+  Home: { path: "/", component: Home },
 
   LogIn: { path: "/login", component: LogIn },
   SignUp: { path: "/signup", component: SignUp },
@@ -48,7 +47,7 @@ export function getNavMenu(isLoggedIn: boolean) {
   return {
     Home: routes.Home,
     Boards: routes.Boards,
-    Test: routes.Test,
+    // Test: routes.Test,
     ...userMenu,
   };
 }

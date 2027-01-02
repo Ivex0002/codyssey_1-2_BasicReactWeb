@@ -2,6 +2,7 @@ import { Link, useNavigate } from "react-router-dom";
 import type { StoreAuth } from "../../store/storeAuth";
 import type { FormMenu } from "../../types/FormMenu";
 import type { StoreApi, UseBoundStore } from "zustand";
+import { useState } from "react";
 
 type AuthFormName = keyof typeof authFormMenu;
 
@@ -48,6 +49,7 @@ export function AuthFormMenu<T extends AuthFormName>({
   targetStore,
 }: AuthFormMenuProps<T>) {
   const { authForm, setAuthForm } = targetStore();
+  const [isSubmitted, setIsSubmitted] = useState(false);
   const nav = useNavigate();
 
   const isValid = formTargets.every((key) =>
@@ -55,6 +57,9 @@ export function AuthFormMenu<T extends AuthFormName>({
   );
 
   const handleSubmit = (action: (formData: Record<T, string>) => void) => {
+    // console.log("handleSubmit");
+    setIsSubmitted(true);
+
     if (!isValid) return;
 
     const formData = Object.fromEntries(
@@ -83,6 +88,9 @@ export function AuthFormMenu<T extends AuthFormName>({
             {value && !validate(value) && (
               <p className="text-xs text-red-500">{message}</p>
             )}
+            {isSubmitted && value === "" && (
+              <p className="text-xs text-red-500">{message}</p>
+            )}
           </div>
         );
       })}
@@ -91,7 +99,7 @@ export function AuthFormMenu<T extends AuthFormName>({
           <button
             key={key}
             type="button"
-            disabled={!isValid}
+            // disabled={!isValid}
             className="auth-button"
             onClick={() => handleSubmit(action)}
           >
