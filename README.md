@@ -1,5 +1,9 @@
 # [netlify 배포 링크](https://codyssey-1-2-basicreactweb.netlify.app/)
 
+# [netlify 프로젝트 링크](https://app.netlify.com/projects/codyssey-1-2-basicreactweb/overview)
+
+# [supabase 프로젝트 링크](https://supabase.com/dashboard/project/karbpepfwsaakrzfjdah)
+
 # 확장 목록
 
 | id                                | 기능                                                                             |
